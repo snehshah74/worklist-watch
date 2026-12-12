@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: newlantern-worklist-watch
+    name: worklist-watch
     runtime: node
     plan: free
     buildCommand: npm run build
