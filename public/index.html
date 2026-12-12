@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radiology worklist watch</title>
+<style>
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:DMS;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:DMM;src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:DMM;src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500}
+:root{--bg:#14181D;--card:#1C2128;--ink:#E7EAED;--ink2:#A3ADB8;--ink3:#78838F;--line:#2C343D;--late:#F0A63A;--hot:#EF6A5B;--ok:#6FB59A;--bar:#3A4550;--ui:DMS,system-ui,sans-serif;--mono:DMM,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--late);outline-offset:2px}
+.page{max-width:1240px;margin:0 auto;padding:24px 24px 56px}
+.top{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
+.title{margin:0;font:700 clamp(26px,3.4vw,38px)/1.05 var(--ui);letter-spacing:-.015em}.title small{display:block;font:400 15px/1.4 var(--ui);color:var(--ink2);letter-spacing:0;margin-top:6px;max-width:46ch}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin-left:auto}.nums div b{display:block;font:500 30px/1.05 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.nums div b.r{color:var(--late)}.nums div span{font-size:13px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}.card h2{margin:0 0 2px;font-size:20px;font-weight:700}.s{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}@media(max-width:960px){.cols{grid-template-columns:1fr}.page{padding:16px 14px 40px}}
+.cols>div{min-width:0}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 16px;padding:11px 0;border-top:1px solid var(--line)}.st:first-of-type{border-top:0}
+.st .h{font-size:15px}.st .h b{font-weight:700}.st .m{font:400 12.5px var(--mono);color:var(--ink2);display:block}.st .why{font-size:13.5px;color:var(--ink2);display:block;margin-top:2px}
+.st .w{text-align:right;font:500 13px var(--mono);font-variant-numeric:tabular-nums}.st .w.late{color:var(--late)}.st .w.hot{color:var(--hot)}
+.tl{grid-column:1/-1;position:relative;height:8px;background:#232A32;border-radius:4px}.tl i{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:var(--bar)}.tl i.late{background:var(--late)}.tl i.hot{background:var(--hot)}.tl u{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink);opacity:.8}
+.tag{display:inline-block;font:700 11px/1 var(--mono);padding:3px 5px 2px;border-radius:3px;border:1px solid var(--ink3);color:var(--ink2);margin-right:6px;vertical-align:1px}.tag.stat{border-color:var(--hot);color:var(--hot)}.tag.urgent{border-color:var(--late);color:var(--late)}
+.tt{width:100%;border-collapse:collapse;font-size:14.5px}.tt th{text-align:left;font:500 12.5px var(--ui);color:var(--ink3);padding:6px 6px;border-bottom:1px solid var(--ink3)}.tt td{padding:8px 6px;border-bottom:1px solid var(--line)}.tt .n{text-align:right;font:400 13.5px var(--mono);font-variant-numeric:tabular-nums}.tt th.n{text-align:right;font-family:var(--ui)}
+.bars{display:grid;gap:9px}.bars>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14.5px}.bars .m{font:400 12.5px var(--mono);color:var(--ink2)}.bars .bar{grid-column:1/-1;position:relative;height:8px;background:#232A32;border-radius:4px}.bars .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}.bars .bar i.x{background:var(--late)}.bars .bar u{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink);opacity:.8}
+.btn{height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--ink2);background:transparent}.btn.pri{background:var(--late);color:#1A1204;border-color:var(--late);font-weight:700}.btn:disabled{opacity:.5}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input[type=text],input[type=password],input[type=number]{height:38px;border:1px solid var(--ink3);background:#12161A;border-radius:8px;padding:0 10px;min-width:0;flex:1 1 160px}
+.sla{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.sla label{font-size:13px;color:var(--ink2);display:block}.sla input{width:96px;flex:none;display:block;font:400 14px var(--mono)}
+.agentmsg{display:none;margin-top:8px;background:#3A1E1B;color:#F6C3BC;padding:8px 12px;border-radius:8px;font-size:14.5px}
+#steps{list-style:none;margin:10px 0 0;padding:0;color:var(--ink2);font-size:14px}#steps li{padding:2px 0 2px 16px;position:relative}#steps li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;background:var(--late);border-radius:50%}
+.planout{display:none;margin-top:12px;border:1px solid var(--ink3);border-radius:8px;padding:12px 14px;font-size:15px}.planout ol{margin:6px 0;padding-left:20px}.planout li{margin:5px 0}
+details.conn{margin-top:10px;color:var(--ink2);font-size:14px}details.conn summary{cursor:pointer}details .row2{margin-top:8px}.small{font-size:13px;color:var(--ink3)}
+textarea{width:100%;height:80px;background:#12161A;border:1px solid var(--ink3);border-radius:8px;font:12px var(--mono);padding:8px;color:var(--ink)}
+#intake input[type=url]{color:var(--ink)}
+</style></head><body><div class="page">
+<div class="top"><h1 class="title">Radiology worklist watch<small id="sub"></small></h1><div class="nums" id="nums"></div></div>
+<div class="cols"><div>
+ <div class="card"><h2>Read these first</h2><p class="s" id="qsub"></p><div id="ql"></div></div>
+ <div class="card"><h2>Turnaround for studies already read</h2><p class="s">Minutes from order to final read. The target column is an assumption you can change on the right.</p><div style="overflow-x:auto"><table class="tt" id="tat"></table></div></div>
+ </div><div>
+ <div class="card"><h2>Ask the agent</h2><p class="s" id="amode"></p>
+  <div class="row2"><input type="text" id="q" placeholder="Ask about this worklist" aria-label="Question for the agent"></div>
+  <div class="row2" style="margin-top:8px"><input type="password" id="code" placeholder="Access code" aria-label="Access code" autocomplete="off" style="display:none"><button class="btn pri" id="plan">Order the first 15</button></div>
+  <div class="agentmsg" id="amsg"></div><ul id="steps"></ul><div class="planout" id="planout"></div>
+  <details class="conn"><summary>Connect an agent backend</summary><div class="row2"><input type="text" id="apiurl" placeholder="https://your-backend.example" aria-label="Backend address"><button class="btn" id="conbtn">Connect</button></div></details>
+  <p class="small" style="margin-top:10px">The agent reads the open studies with tools, then orders them inside each group. Studies past target always stay ahead of the rest. Waiting times and targets come from your export.</p></div>
+ <div class="card"><h2>Targets</h2><p class="s">Minutes from order to final read. These are assumptions to change, not a clinical standard.</p>
+  <div class="sla"><div><label for="sl_stat">STAT</label><input type="number" id="sl_stat" min="5" max="20160"></div><div><label for="sl_urgent">Urgent</label><input type="number" id="sl_urgent" min="5" max="20160"></div><div><label for="sl_routine">Routine</label><input type="number" id="sl_routine" min="5" max="20160"></div><button class="btn" id="slago">Apply</button></div></div>
+ <div class="card"><h2>Who is reading</h2><p class="s">Share of finished reads against an even split. The tick is an even share.</p><div class="bars" id="rads"></div></div>
+ <div class="card"><h2>Where STAT comes from</h2><p class="s">Share of each location's studies marked STAT.</p><div class="bars" id="locs"></div><p class="small" id="nd" style="margin-top:12px"></p></div>
+ <div class="card"><h2>Use your own worklist</h2><p class="s">Paste a worklist export. It needs an accession or study ID and an ordered or received time. It also uses modality, priority, exam, read time (blank while unread), radiologist and location when they are there. Headers can be in your own words.</p>
+  <textarea id="csv" placeholder="accession,modality,priority,exam,ordered,finalized,radiologist,location"></textarea>
+  <div class="row2" style="margin-top:8px"><button class="btn pri" id="load">Load</button><button class="btn" id="reset">Use the sample</button></div><p class="small" id="upmsg"></p></div>
+ </div></div>
+<script src="config.js"></script>
+<script>
+/*BUNDLE*/
+const D=DOMAIN,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let data,A,api='',planIds=null,planReason={},planAsg={};
+function load(d){data=d;recalc();planIds=null;planReason={};planAsg={};$('planout').style.display='none';$('steps').innerHTML='';['stat','urgent','routine'].forEach(k=>$('sl_'+k).value=data.sla[k]);paint()}
+function recalc(){A=D.analyze(data.studies,data.sla)}
+function row(q){const cap=q.target*3,wp=Math.min(q.waiting/cap*100,100),tp=100/3,cls=q.late?(q.pri==='stat'?'hot':'late'):'';
+ return '<div class="st"><div class="h"><span class="tag '+q.pri+'">'+q.priLabel+'</span><b>'+esc(q.exam||q.mod)+'</b><span class="m">'+esc(q.id)+' · '+esc(q.loc)+' · '+esc(planAsg[q.id]||q.rad||'unassigned')+'</span>'+(planReason[q.id]?'<span class="why">'+esc(planReason[q.id])+'</span>':'')+'</div><div class="w '+cls+'">'+(q.late?D.mdur(q.over)+' past':D.mdur(q.waiting)+' waiting')+'<span class="m" style="text-align:right">target '+D.mdur(q.target)+'</span></div><div class="tl" role="img" aria-label="waiting '+D.mdur(q.waiting)+' of target '+D.mdur(q.target)+'"><i class="'+cls+'" style="width:'+wp+'%"></i><u style="left:'+tp+'%"></u></div></div>'}
+function list(){let rows=A.queue;if(planIds){const by={};rows.forEach(r=>by[r.id]=r);rows=planIds.map(i=>by[i]).filter(Boolean)}else rows=rows.slice(0,15);
+ $('ql').innerHTML=rows.length?rows.map(row).join(''):'<p class="s">Every study in this file has been read.</p>'}
+function paint(){const e=A.where.find(w=>w.loc==='ED'),top=A.rads[0];
+ $('sub').textContent='Which open studies are past their target, who is carrying the reads, and where STAT has stopped meaning much. Clock: '+A.asOfStr+', the latest time in the file.';
+ $('nums').innerHTML='<div><b class="r">'+A.late+'</b><span>of '+A.open+' open studies past target</span></div>'+(e?'<div><b>'+e.share+'%</b><span>of ED studies marked STAT</span></div>':'')+(top&&A.rads.length>1?'<div><b>'+top.share+'%</b><span>of reads by one radiologist, even share '+top.even+'%</span></div>':'');
+ $('qsub').textContent=planIds?'In the agent’s order. Studies past target stay ahead of the rest.':'The first 15 of '+A.open+' open studies. Past target first, STAT before urgent before routine. The line marks the target.';
+ $('tat').innerHTML='<thead><tr><th>Priority</th><th class="n">Target</th><th class="n">Read</th><th class="n">Median</th><th class="n">90th pct</th><th class="n">Within target</th><th class="n">Open, late</th></tr></thead><tbody>'+Object.keys(A.byPri).map(k=>{const b=A.byPri[k];return '<tr><td><span class="tag '+k+'">'+b.label+'</span></td><td class="n">'+D.mdur(b.target)+'</td><td class="n">'+b.read+'</td><td class="n">'+(b.p50==null?'n/a':D.mdur(b.p50))+'</td><td class="n">'+(b.p90==null?'n/a':D.mdur(b.p90))+'</td><td class="n">'+(b.within==null?'n/a':b.within+'%')+'</td><td class="n">'+b.open+', '+b.late+'</td></tr>'}).join('')+'</tbody>';
+ $('rads').innerHTML=A.rads.length?A.rads.map(r=>'<div><span><b>'+esc(r.name)+'</b></span><b class="m">'+r.share+'%</b><span class="m">'+r.read+' read, '+r.open+' open</span><span class="bar"><i class="'+(r.share>=r.even*1.5?'x':'')+'" style="width:'+r.share+'%"></i><u style="left:'+r.even+'%"></u></span></div>').join(''):'<p class="small">No radiologist names in this file.</p>';
+ $('locs').innerHTML=A.where.map(w=>'<div><span><b>'+esc(w.loc)+'</b></span><b class="m">'+w.share+'%</b><span class="m">'+w.stat+' of '+w.n+' studies</span><span class="bar"><i class="'+(w.share>=50?'x':'')+'" style="width:'+w.share+'%"></i></span></div>').join('');
+ $('nd').textContent=A.night.ratio!=null&&A.day.ratio!=null?'Studies ordered between 8 pm and 7 am took a median of '+Math.round(A.night.ratio*100)+'% of their target to read. Daytime studies took '+Math.round(A.day.ratio*100)+'%.':'';
+ list()}
+async function setApi(u){api=(u||'').replace(/\/+$/,'');$('apiurl').value=api;const a=$('amode');if(!api){a.textContent='Rule-based in your browser. Connect a backend and an AI agent orders the worklist.';$('code').style.display='none';return}
+ try{const j=await(await fetch(api+'/api/agent')).json();$('code').style.display=j.needsCode?'':'none';a.textContent=j.enabled?'AI agent on ('+j.provider+', '+j.model+'). It reads the worklist and orders it.':'Backend connected, but no model key is set there. You get the rule-based order.'}catch(e){a.textContent='Could not reach that backend. Check the address.'}}
+$('conbtn').onclick=()=>{const u=$('apiurl').value.trim();try{localStorage.setItem('wl_api',u)}catch(e){}setApi(u)};
+$('slago').onclick=()=>{const s={};['stat','urgent','routine'].forEach(k=>{const v=+$('sl_'+k).value;s[k]=v>=5&&v<=20160?Math.round(v):D.DEFAULT_SLA[k]});data.sla=s;load(data)};
+function planPaint(P){let h='';if(P.answer)h+='<div><b>Answer:</b> '+esc(P.answer)+'</div>';if(P.summary)h+='<div style="margin-top:6px">'+esc(P.summary)+'</div>';
+ h+='<ol>'+P.items.map(i=>'<li><b>'+esc(i.study)+'</b>: '+esc(i.why)+(i.assignee?'. Assign to '+esc(i.assignee):'')+'.'+(i.reason?' '+esc(i.reason):'')+'</li>').join('')+'</ol><div>'+P.lateCovered+' of these '+P.items.length+' are already past target.</div>';
+ const el=$('planout');el.innerHTML=h;el.style.display='block';planIds=P.items.map(i=>i.study);planReason={};planAsg={};P.items.forEach(i=>{planReason[i.study]=i.reason;planAsg[i.study]=i.assignee});list();$('qsub').textContent='In the agent’s order. Studies past target stay ahead of the rest.'}
+const body=()=>({studies:data.studies,sla:data.sla,question:$('q').value,code:$('code').value});
+$('plan').onclick=async()=>{const msg=$('amsg');msg.style.display='none';$('steps').innerHTML='';$('planout').style.display='none';
+ if(!api){planPaint(AGENT.basePlan({studies:data.studies,sla:data.sla,rules:A}));msg.textContent='This is the rule-based order. Connect an agent backend to have an AI agent check it.';msg.style.display='block';return}
+ $('plan').disabled=true;$('plan').textContent='Reading the worklist…';
+ try{const r=await fetch(api+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body())}),j=await r.json();
+  if(!r.ok){msg.textContent=r.status===401?'Wrong or missing access code.':(j.error||'The backend refused the request.');msg.style.display='block'}
+  else{$('steps').innerHTML=(j.trace||[]).map(s=>'<li>'+esc(s.note)+'</li>').join('');planPaint(j.plan);if(j.error){msg.textContent=j.error+' Showing the rule-based order.';msg.style.display='block'}}
+ }catch(e){msg.textContent='Could not reach the backend.';msg.style.display='block'}
+ $('plan').disabled=false;$('plan').textContent='Order the first 15'};
+$('load').onclick=()=>{const u=D.parseStudies($('csv').value);if(u.error){$('upmsg').textContent=u.error;return}load({sla:Object.assign({},D.DEFAULT_SLA),studies:u.studies});$('upmsg').textContent='Loaded '+u.studies.length+' studies'+(u.skipped?', skipped '+u.skipped:'')+'. Read: '+Object.keys(u.mapping).map(k=>u.labels[k]+' from “'+u.mapping[k]+'”').join(', ')+'. The clock is the latest time in the file, '+A.asOfStr+'.'};
+$('reset').onclick=()=>{load({sla:Object.assign({},D.DEFAULT_SLA),studies:D.parseStudies(D.makeSample()).studies});$('upmsg').textContent=''};
+(function init(){let u=(window.APP_CONFIG&&window.APP_CONFIG.apiBase)||'';try{const q=new URLSearchParams(location.search).get('api');if(q){u=q;localStorage.setItem('wl_api',q)}else if(!u)u=localStorage.getItem('wl_api')||''}catch(e){}if(!u){fetch(location.origin+'/api/agent').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.enabled==='boolean')setApi(location.origin)}).catch(function(){})}setApi(u);$('reset').click()})();
+(function intake(){
+ var NOUN='study',KEY='wl',csv=document.getElementById('csv'),ld=document.getElementById('load'),rs=document.getElementById('reset'),um=document.getElementById('upmsg');
+ if(!csv||!ld)return;
+ var cols=(csv.getAttribute('placeholder')||'').replace(/,/g,', ');
+ var st=document.createElement('style');
+ st.textContent='#intake{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:12px auto;padding:12px 16px;border:2px solid currentColor;border-radius:10px;box-sizing:border-box}#intake.drag{outline:4px dashed currentColor;outline-offset:3px}#intake .it{min-width:220px;flex:1 1 280px}#intake .it b{display:block;font-size:15px}#intake .it span{display:block;font-size:13px;opacity:.75;margin-top:2px}#intake .ir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#intake input[type=url]{font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid currentColor;border-radius:8px;background:transparent;color:inherit;width:min(250px,100%)}#intake .btn{cursor:pointer;display:inline-block}';
+ document.head.appendChild(st);
+ var bar=document.createElement('div');bar.id='intake';
+ bar.innerHTML='<div class="it"><b id="ititle">Sample data</b><span id="isub">This is an invented '+NOUN+' list. Upload your own CSV ('+cols+') and everything below runs on it. You can also drop a file anywhere on this page.</span></div><div class="ir"><label class="btn pri" for="ifile">Upload CSV</label><input id="ifile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><input id="ilink" type="url" placeholder="or a link to a CSV" aria-label="Link to a CSV"><button class="btn" id="igo" type="button">Load link</button><button class="btn" id="isamp" type="button" style="display:none">Use sample</button></div>';
+ var h=document.querySelector('header,.top,.hd');
+ if(h&&h.parentNode)h.parentNode.insertBefore(bar,h.nextSibling);else document.body.insertBefore(bar,document.body.firstChild);
+ var T=function(id){return document.getElementById(id)};
+ function lsget(k){try{return localStorage.getItem(KEY+'_'+k)||''}catch(e){return ''}}
+ function lsset(k,v){try{if(v)localStorage.setItem(KEY+'_'+k,v);else localStorage.removeItem(KEY+'_'+k)}catch(e){}}
+ function apply(text,label,src){
+  csv.value=text;ld.click();
+  var m=um?um.textContent:'',ok=/^Loaded/i.test(m);
+  if(ok){T('ititle').textContent=label;T('isub').textContent=m;T('isamp').style.display='';lsset('data',text.length<4e6?text:'');lsset('label',label);lsset('link',src||'')}
+  else{T('isub').textContent=m||'That file did not load. Check the columns.'}
+  return ok}
+ function readFile(f){if(!f)return;if(f.size>6e6){T('isub').textContent='That file is over 6 MB. Upload a smaller export.';return}
+  f.text().then(function(t){apply(t,f.name,'')}).catch(function(){T('isub').textContent='Could not read that file.'})}
+ function readLink(u){u=(u||'').trim();if(!/^https?:\/\//i.test(u)){T('isub').textContent='Paste a full link that starts with https://';return Promise.resolve(false)}
+  T('isub').textContent='Loading the link…';
+  return fetch(u).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(function(t){if(/^\s*<(!doctype|html)/i.test(t)){T('isub').textContent='That link opens a web page, not a CSV. In Google Sheets use File, Share, Publish to web, then choose CSV.';return false}return apply(t,u.replace(/^https?:\/\//,'').slice(0,60),u)}).catch(function(){T('isub').textContent='The browser could not read that link. Publish the sheet as CSV (Google Sheets: File, Share, Publish to web) or upload the file instead.';return false})}
+ T('ifile').onchange=function(e){readFile(e.target.files[0]);e.target.value=''};
+ T('igo').onclick=function(){readLink(T('ilink').value)};
+ T('ilink').onkeydown=function(e){if(e.key==='Enter')readLink(T('ilink').value)};
+ T('isamp').onclick=function(){if(rs)rs.click();lsset('data','');lsset('label','');lsset('link','');T('ititle').textContent='Sample data';T('isub').textContent='Back on the invented '+NOUN+' list.';T('isamp').style.display='none';T('ilink').value=''};
+ ['dragenter','dragover'].forEach(function(n){document.addEventListener(n,function(e){if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>=0){e.preventDefault();bar.classList.add('drag')}})});
+ ['dragleave','drop'].forEach(function(n){document.addEventListener(n,function(e){if(n==='drop'||e.target===document||!e.relatedTarget)bar.classList.remove('drag')})});
+ document.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f){e.preventDefault();readFile(f)}});
+ var link=lsget('link'),saved=lsget('data'),label=lsget('label');
+ if(link){T('ilink').value=link;readLink(link).then(function(ok){if(!ok&&saved)apply(saved,label||'Saved file','')})}
+ else if(saved)apply(saved,label||'Saved file','');
+})();
+</script></body></html>
