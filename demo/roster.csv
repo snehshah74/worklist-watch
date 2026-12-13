@@ -1,0 +1,13 @@
+Radiologist,Subspecialty,Sites,Modalities,Shift start,Shift end,Days
+Dr. Amara Okafor,Body,Harbor General; Northside Medical,CT; MR; US,07:00,17:00,Mon-Fri
+Dr. Ben Hollis,Body,Harbor General; Northside Medical; Valley Imaging,CT; MR; US; XR,08:00,18:00,Mon-Fri
+Dr. Priya Patel,Breast,Valley Imaging; Harbor General,MG; US,07:00,19:00,Mon-Fri
+Dr. Marcus Reyes,Neuro,Harbor General; Northside Medical,CT; MR,07:00,17:00,Mon-Fri
+Dr. Lena Fischer,Neuro,Northside Medical,CT; MR,10:00,20:00,Mon-Fri
+Dr. Sam Whitaker,MSK,Valley Imaging; Northside Medical,MR; XR,08:00,17:00,Mon-Fri
+Dr. Grace Lin,General,Harbor General; Northside Medical; Valley Imaging,CT; MR; XR; US,15:00,23:00,Mon-Fri
+Dr. Omar Haddad,General (nights),Harbor General; Northside Medical,CT; XR; US,22:00,08:00,All
+Dr. Julia Mendes,General,Harbor General; Northside Medical,CT; XR; US,08:00,20:00,Sat-Sun
+Dr. Kevin Osei,IR and Body,Harbor General,CT; US,07:00,15:00,Mon-Fri
+Dr. Hannah Stroud,Breast,Valley Imaging,MG,08:00,14:00,Sat-Sun
+Dr. Victor Nakamura,Pediatrics,Northside Medical,XR; US,07:00,19:00,Mon-Fri
