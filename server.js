@@ -6,9 +6,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.csv': 'text/csv', '.js': '
 const send = (res, o) => { res.statusCode = o.status; Object.entries(corsHeaders(process.env)).forEach(([k, v]) => res.setHeader(k, v)); res.setHeader('content-type', 'application/json'); res.setHeader('cache-control', 'no-store'); res.end(o.body === null ? '' : JSON.stringify(o.body)); };
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
-  if (url === '/api/agent' || url === '/api/feed') {
+  if (url === '/api/agent') {
     let b = ''; req.on('data', c => { b += c; if (b.length > 2.2e6) req.destroy(); });
-    req.on('end', async () => { let body; try { body = b ? JSON.parse(b) : {}; } catch (e) { body = {}; } send(res, await handle({ method: req.method, body, headers: req.headers, route: url === '/api/feed' ? 'feed' : 'agent' }, process.env)); });
+    req.on('end', async () => { let body; try { body = b ? JSON.parse(b) : {}; } catch (e) { body = {}; } send(res, await handle({ method: req.method, body, headers: req.headers, route: 'agent' }, process.env)); });
     return;
   }
   if (url === '/healthz') { res.end('ok'); return; }
@@ -16,5 +16,5 @@ const server = http.createServer((req, res) => {
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.statusCode = 404; return res.end('Not found'); }
   res.setHeader('content-type', MIME[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(res);
 });
-if (require.main === module) server.listen(process.env.PORT || 3000, () => console.log('Grade check on http://localhost:' + (process.env.PORT || 3000)));
+if (require.main === module) server.listen(process.env.PORT || 3000, () => console.log('Routing rules intake on http://localhost:' + (process.env.PORT || 3000)));
 module.exports = { server };

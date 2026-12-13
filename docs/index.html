@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radiology worklist watch</title>
+<title>Routing rules intake</title>
 <style>
 @font-face{font-family:DMS;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
 @font-face{font-family:DMS;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
@@ -16,291 +16,420 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{out
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}.card h2{margin:0 0 2px;font-size:20px;font-weight:700}.s{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
 .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}@media(max-width:960px){.cols{grid-template-columns:1fr}.page{padding:16px 14px 40px}}
 .cols>div{min-width:0}
-.st{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 16px;padding:11px 0;border-top:1px solid var(--line)}.st:first-of-type{border-top:0}
-.st .h{font-size:15px}.st .h b{font-weight:700}.st .m{font:400 12.5px var(--mono);color:var(--ink2);display:block}.st .why{font-size:13.5px;color:var(--ink2);display:block;margin-top:2px}
-.st .w{text-align:right;font:500 13px var(--mono);font-variant-numeric:tabular-nums}.st .w.late{color:var(--late)}.st .w.hot{color:var(--hot)}
-.tl{grid-column:1/-1;position:relative;height:8px;background:#232A32;border-radius:4px}.tl i{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:var(--bar)}.tl i.late{background:var(--late)}.tl i.hot{background:var(--hot)}.tl u{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink);opacity:.8}
 .tag{display:inline-block;font:700 11px/1 var(--mono);padding:3px 5px 2px;border-radius:3px;border:1px solid var(--ink3);color:var(--ink2);margin-right:6px;vertical-align:1px}.tag.stat{border-color:var(--hot);color:var(--hot)}.tag.urgent{border-color:var(--late);color:var(--late)}
 .tt{width:100%;border-collapse:collapse;font-size:14.5px}.tt th{text-align:left;font:500 12.5px var(--ui);color:var(--ink3);padding:6px 6px;border-bottom:1px solid var(--ink3)}.tt td{padding:8px 6px;border-bottom:1px solid var(--line)}.tt .n{text-align:right;font:400 13.5px var(--mono);font-variant-numeric:tabular-nums}.tt th.n{text-align:right;font-family:var(--ui)}
-.bars{display:grid;gap:9px}.bars>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14.5px}.bars .m{font:400 12.5px var(--mono);color:var(--ink2)}.bars .bar{grid-column:1/-1;position:relative;height:8px;background:#232A32;border-radius:4px}.bars .bar i{display:block;height:100%;background:var(--bar);border-radius:4px}.bars .bar i.x{background:var(--late)}.bars .bar u{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink);opacity:.8}
 .btn{height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--ink2);background:transparent}.btn.pri{background:var(--late);color:#1A1204;border-color:var(--late);font-weight:700}.btn:disabled{opacity:.5}
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input[type=text],input[type=password],input[type=number]{height:38px;border:1px solid var(--ink3);background:#12161A;border-radius:8px;padding:0 10px;min-width:0;flex:1 1 160px}
-.sla{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.sla label{font-size:13px;color:var(--ink2);display:block}.sla input{width:96px;flex:none;display:block;font:400 14px var(--mono)}
 .agentmsg{display:none;margin-top:8px;background:#3A1E1B;color:#F6C3BC;padding:8px 12px;border-radius:8px;font-size:14.5px}
 #steps{list-style:none;margin:10px 0 0;padding:0;color:var(--ink2);font-size:14px}#steps li{padding:2px 0 2px 16px;position:relative}#steps li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;background:var(--late);border-radius:50%}
-.planout{display:none;margin-top:12px;border:1px solid var(--ink3);border-radius:8px;padding:12px 14px;font-size:15px}.planout ol{margin:6px 0;padding-left:20px}.planout li{margin:5px 0}
 details.conn{margin-top:10px;color:var(--ink2);font-size:14px}details.conn summary{cursor:pointer}details .row2{margin-top:8px}.small{font-size:13px;color:var(--ink3)}
 textarea{width:100%;height:80px;background:#12161A;border:1px solid var(--ink3);border-radius:8px;font:12px var(--mono);padding:8px;color:var(--ink)}
-#intake input[type=url]{color:var(--ink)}
+
+.lede{max-width:70ch}
+textarea{height:150px}#notes{height:190px}
+.lbl{font-size:13px;color:var(--ink2);margin:10px 0 4px;display:block}
+.gl{list-style:none;margin:0;padding:0}.gl li{padding:8px 0 8px 18px;border-top:1px solid var(--line);position:relative;font-size:14.5px}.gl li:first-child{border-top:0}.gl li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--hot)}.gl li.one:before{background:var(--late)}.gl .m{display:block;font:400 12.5px var(--mono);color:var(--ink2)}
+.grid{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:3px 10px;align-items:center;font-size:13px;margin-top:10px}.grid .hrs{display:grid;grid-template-columns:repeat(24,1fr);gap:1px}.grid .hrs i{height:14px;border-radius:2px;background:#232A32}.grid .hrs i.g{background:var(--hot)}.grid .hrs i.o{background:var(--late)}.grid .hrs i.k{background:var(--ok)}.grid .ax{font:400 11px var(--mono);color:var(--ink3);display:flex;justify-content:space-between}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:8px}.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tt td.r{font-size:13.5px;color:var(--ink2)}.tt td.w{white-space:nowrap;font:400 13px var(--mono)}
+.scroll{max-height:460px;overflow:auto}
+pre.sheet{white-space:pre-wrap;font:12.5px/1.55 var(--mono);background:#12161A;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:420px;overflow:auto;margin:0}
+.ql{margin:0;padding-left:20px}.ql li{margin:7px 0;font-size:14.5px}.ql .m{font:400 12px var(--mono);color:var(--ink3)}
+select{height:34px;background:#12161A;border:1px solid var(--ink3);border-radius:8px;color:var(--ink);padding:0 8px}
+.mode{font-size:13.5px;color:var(--ink2);margin-top:8px}
 </style></head><body><div class="page">
-<div class="top"><h1 class="title">Radiology worklist watch<small id="sub"></small></h1><div class="nums" id="nums"></div></div>
+<div class="top"><h1 class="title">Routing rules intake<small class="lede">A new practice sends its roster and its coverage notes. The agent reads the notes; code builds draft routing rules, a sign-off sheet, a coverage gap report and the questions to send back, before go-live.</small></h1><div class="nums" id="nums"></div></div>
 <div class="cols"><div>
- <div class="card"><h2>Read these first</h2><p class="s" id="qsub"></p><div id="ql"></div></div>
- <div class="card"><h2>Turnaround for studies already read</h2><p class="s">Minutes from order to final read. The target column is an assumption you can change on the right.</p><div style="overflow-x:auto"><table class="tt" id="tat"></table></div></div>
+ <div class="card"><h2>Coverage gaps</h2><p class="s">Hours where the notes ask for a reader and nobody on the roster is credentialed and on shift. Computed in code from the roster, not by the model.</p><ul class="gl" id="gaps"></ul>
+  <div id="grid" class="grid"></div><div class="key"><span style="--c:var(--hot)">no reader</span><span style="--c:var(--late)">one reader</span><span style="--c:var(--ok)">two or more</span><span style="--c:#232A32">no need stated</span></div></div>
+ <div class="card"><h2>Draft routing rules</h2><p class="s">Who can read each modality at each site, by hour. Rows split wherever the set of readers changes.</p>
+  <div class="row2" style="margin-bottom:8px"><select id="fsite" aria-label="Filter by site"></select><button class="btn" id="dlcsv">Download CSV</button></div>
+  <div class="scroll"><table class="tt" id="rules"></table></div></div>
+ <div class="card"><h2>Sign-off sheet</h2><p class="s">Plain-English version for the practice to confirm, line by line.</p><pre class="sheet" id="sheet"></pre>
+  <div class="row2" style="margin-top:8px"><button class="btn" id="cpsheet">Copy</button><button class="btn" id="dlsheet">Download</button></div></div>
  </div><div>
- <div class="card"><h2>Ask the agent</h2><p class="s" id="amode"></p>
-  <div class="row2"><input type="text" id="q" placeholder="Ask about this worklist" aria-label="Question for the agent"></div>
-  <div class="row2" style="margin-top:8px"><input type="password" id="code" placeholder="Access code" aria-label="Access code" autocomplete="off" style="display:none"><button class="btn pri" id="plan">Order the first 15</button></div>
-  <div class="agentmsg" id="amsg"></div><ul id="steps"></ul><div class="planout" id="planout"></div>
-  <details class="conn"><summary>Connect an agent backend</summary><div class="row2"><input type="text" id="apiurl" placeholder="https://your-backend.example" aria-label="Backend address"><button class="btn" id="conbtn">Connect</button></div></details>
-  <p class="small" style="margin-top:10px">The agent reads the open studies with tools, then orders them inside each group. Studies past target always stay ahead of the rest. Waiting times and targets come from your export.</p></div>
- <div class="card"><h2>Targets</h2><p class="s">Minutes from order to final read. These are assumptions to change, not a clinical standard.</p>
-  <div class="sla"><div><label for="sl_stat">STAT</label><input type="number" id="sl_stat" min="5" max="20160"></div><div><label for="sl_urgent">Urgent</label><input type="number" id="sl_urgent" min="5" max="20160"></div><div><label for="sl_routine">Routine</label><input type="number" id="sl_routine" min="5" max="20160"></div><button class="btn" id="slago">Apply</button></div></div>
- <div class="card"><h2>Who is reading</h2><p class="s">Share of finished reads against an even split. The tick is an even share.</p><div class="bars" id="rads"></div></div>
- <div class="card"><h2>Where STAT comes from</h2><p class="s">Share of each location's studies marked STAT.</p><div class="bars" id="locs"></div><p class="small" id="nd" style="margin-top:12px"></p></div>
- <div class="card"><h2>Use your own worklist</h2><p class="s">Paste a worklist export. It needs an accession or study ID and an ordered or received time. It also uses modality, priority, exam, read time (blank while unread), radiologist and location when they are there. Headers can be in your own words.</p>
-  <textarea id="csv" placeholder="accession,modality,priority,exam,ordered,finalized,radiologist,location"></textarea>
-  <div class="row2" style="margin-top:8px"><button class="btn pri" id="load">Load</button><button class="btn" id="reset">Use the sample</button></div><p class="small" id="upmsg"></p></div>
+ <div class="card"><h2>Roster and notes</h2><p class="s">Roster columns: radiologist, sites, modalities, shift start and end (or one shift column like 07:00-17:00), days. Subspecialty is optional. Separate lists with semicolons.</p>
+  <label class="lbl" for="roster">Roster CSV</label><textarea id="roster" spellcheck="false"></textarea>
+  <div class="row2" style="margin-top:6px"><input type="file" id="file" accept=".csv,text/csv" aria-label="Upload a roster CSV"></div>
+  <label class="lbl" for="notes">Coverage notes, one per line</label><textarea id="notes"></textarea>
+  <div class="row2" style="margin-top:8px"><input type="password" id="code" placeholder="Access code" aria-label="Access code" autocomplete="off" style="display:none"><button class="btn pri" id="run">Draft the rules</button><button class="btn" id="reset">Use the sample</button></div>
+  <div class="agentmsg" id="amsg"></div><p class="mode" id="mode"></p><ul id="steps"></ul>
+  <details class="conn"><summary>Connect an agent backend</summary><div class="row2"><input type="text" id="apiurl" placeholder="https://your-worker.workers.dev" aria-label="Backend address"><button class="btn" id="conbtn">Connect</button></div></details></div>
+ <div class="card"><h2>Questions for the practice</h2><p class="s">From the agent's reading of the notes, every gap, and any note line that did not become a rule.</p><ol class="ql" id="qs"></ol><div class="row2"><button class="btn" id="cpq">Copy questions</button></div></div>
+ <div class="card"><h2>What the notes became</h2><p class="s">Each item cites its note line. Anything naming a person, site or modality that is not on the roster is rejected and listed here.</p><div id="read"></div></div>
  </div></div>
 <script src="config.js"></script>
 <script>
-const DOMAIN=(function(){const module={exports:{}};const exports=module.exports;'use strict';
-// Radiology worklist watch. A reading room has studies waiting. This shows which open studies are past their target, who is
-// carrying the load, and where "STAT" has stopped meaning anything. The clock is the latest time in the file. Targets are
-// editable assumptions, not a standard. Every number comes from the export.
-const PRIORITIES = { stat: { rank: 0, label: 'STAT', sla: 60 }, urgent: { rank: 1, label: 'Urgent', sla: 240 }, routine: { rank: 2, label: 'Routine', sla: 1440 } };
-const DEFAULT_SLA = { stat: 60, urgent: 240, routine: 1440 };
-const NIGHT_FROM = 20, NIGHT_TO = 7;
-const MIN = 60000;
-const mdur = m => m == null ? 'n/a' : m < 60 ? Math.round(m) + ' min' : m < 2880 ? (Math.round(m / 6) / 10) + ' h' : (Math.round(m / 144) / 10) + ' days';
-function priOf(t) { t = String(t || '').toLowerCase(); return /stat|emerg|crit|asap|^1$/.test(t) ? 'stat' : /urg|high|expedit|^2$/.test(t) ? 'urgent' : 'routine'; }
-function locOf(t) { t = String(t || '').toLowerCase().trim(); return /^ed|emerg|er\b/.test(t) ? 'ED' : /inpat|\bip\b|ward|icu|floor|obs/.test(t) ? 'Inpatient' : /outpat|\bop\b|clinic|amb/.test(t) ? 'Outpatient' : (t ? t.replace(/\b\w/g, c => c.toUpperCase()).slice(0, 24) : 'Unknown'); }
+const SAMPLE=(function(){const module={exports:{}};const exports=module.exports;'use strict';
+// A made-up practice: three sites, twelve radiologists, no patient data. Names are invented.
+const ROSTER = `Radiologist,Subspecialty,Sites,Modalities,Shift start,Shift end,Days
+Dr. Amara Okafor,Body,Harbor General; Northside Medical,CT; MR; US,07:00,17:00,Mon-Fri
+Dr. Ben Hollis,Body,Harbor General; Northside Medical; Valley Imaging,CT; MR; US; XR,08:00,18:00,Mon-Fri
+Dr. Priya Patel,Breast,Valley Imaging; Harbor General,MG; US,07:00,19:00,Mon-Fri
+Dr. Marcus Reyes,Neuro,Harbor General; Northside Medical,CT; MR,07:00,17:00,Mon-Fri
+Dr. Lena Fischer,Neuro,Northside Medical,CT; MR,10:00,20:00,Mon-Fri
+Dr. Sam Whitaker,MSK,Valley Imaging; Northside Medical,MR; XR,08:00,17:00,Mon-Fri
+Dr. Grace Lin,General,Harbor General; Northside Medical; Valley Imaging,CT; MR; XR; US,15:00,23:00,Mon-Fri
+Dr. Omar Haddad,General (nights),Harbor General; Northside Medical,CT; XR; US,22:00,08:00,All
+Dr. Julia Mendes,General,Harbor General; Northside Medical,CT; XR; US,08:00,20:00,Sat-Sun
+Dr. Kevin Osei,IR and Body,Harbor General,CT; US,07:00,15:00,Mon-Fri
+Dr. Hannah Stroud,Breast,Valley Imaging,MG,08:00,14:00,Sat-Sun
+Dr. Victor Nakamura,Pediatrics,Northside Medical,XR; US,07:00,19:00,Mon-Fri
+`;
+
+const NOTES = `Harbor General ED is open 24/7. CT, XR and US from the ED need a reader around the clock, every day.
+Anything from the Harbor ED is STAT.
+Northside needs MR read 24/7 because of the stroke program.
+Northside inpatient CT and XR need coverage all day, every day.
+Valley Imaging is outpatient only: MR, XR, US and mammo on weekdays 7am to 7pm, plus Saturday mornings 8 to 2 for mammo.
+Dr. Patel reads breast only until 6pm.
+Dr. Lin is credentialed for MR but should not be given MR studies.
+Dr. Osei is in IR procedures most mornings, so don't count on him for reads before noon.
+Screening mammo at Valley is routine. Diagnostic mammo there is urgent.
+Northside wants a second read option for overnight neuro CT, details TBD with Dr. Fischer.
+`;
+
+// What a careful reader makes of NOTES. Used when no model is set, so the page shows a full result on the sample.
+const READING = {
+  summary: 'Harbor ED and Northside MR need round-the-clock readers. The roster leaves Northside MR uncovered overnight and on weekends, and both hospitals have no CT, XR or US reader from 20:00 to 22:00 on weekends.',
+  needs: [
+    { site: 'Harbor General', modalities: ['CT', 'XR', 'US'], from: 0, to: 24, days: 'all', line: 1 },
+    { site: 'Northside Medical', modalities: ['MR'], from: 0, to: 24, days: 'all', line: 3 },
+    { site: 'Northside Medical', modalities: ['CT', 'XR'], from: 0, to: 24, days: 'all', line: 4 },
+    { site: 'Valley Imaging', modalities: ['MR', 'XR', 'US', 'MG'], from: 7, to: 19, days: 'weekday', line: 5 },
+    { site: 'Valley Imaging', modalities: ['MG'], from: 8, to: 14, days: 'weekend', line: 5 },
+  ],
+  limits: [
+    { radiologist: 'Dr. Patel', type: 'only', modalities: ['MG', 'US'], from: 7, to: 18, days: 'weekday', line: 6 },
+    { radiologist: 'Dr. Lin', type: 'not', modalities: ['MR'], line: 7 },
+    { radiologist: 'Dr. Osei', type: 'not', modalities: ['*'], from: 0, to: 12, line: 8 },
+  ],
+  priorities: [
+    { site: 'Harbor General', setting: 'ED', modality: '*', priority: 'STAT', line: 2 },
+    { site: 'Valley Imaging', modality: 'MG', priority: 'routine', detail: 'screening', line: 9 },
+    { site: 'Valley Imaging', modality: 'MG', priority: 'urgent', detail: 'diagnostic', line: 9 },
+  ],
+  questions: [
+    { question: 'Does "breast only" for Dr. Patel include breast ultrasound, or mammography only? I assumed both.', line: 6 },
+    { question: 'Valley mammo is on Saturday mornings. Should Sunday be treated the same, or closed?', line: 5 },
+    { question: 'Who gives the overnight second read on neuro CT at Northside, and should it route to Dr. Fischer the next morning?', line: 10 },
+  ],
+};
+
+module.exports = { ROSTER, NOTES, READING };
+
+;return module.exports})();
+const DOMAIN=(function(){const module={exports:{}};const exports=module.exports;const require=function(){return SAMPLE};'use strict';
+// Routing rules intake. A new radiology practice sends a roster (who reads what, where and when) and free-text coverage notes.
+// This file does every piece of math: it reads the roster, checks a structured reading of the notes against it, builds the
+// draft routing rules, finds the hours where a stated coverage need has no credentialed reader, and writes the sign-off sheet.
+// The model only reads the notes; nothing it says reaches the output without passing validate().
+
+const S = require('./sample');
+const MODS = ['CT', 'MR', 'XR', 'US', 'MG', 'NM', 'PET', 'FL'];
+const MOD_WORDS = [[/^(ct|cat|computed)/, 'CT'], [/^(mr|mri|magnetic)/, 'MR'], [/^(xr|x-?ray|cr|dx|rad|plain)/, 'XR'], [/^(us|ultra|sono)/, 'US'],
+  [/^(mg|mammo|breast imaging|tomo)/, 'MG'], [/^(nm|nuc)/, 'NM'], [/^pet/, 'PET'], [/^(fl|fluoro|rf)/, 'FL']];
+const DAY_TYPES = ['weekday', 'weekend'];
+const DAY_LABEL = { weekday: 'weekdays', weekend: 'weekends' };
+const PRI = { stat: 'STAT', urgent: 'Urgent', routine: 'Routine' };
+
+const clean = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n || 80);
+const key = s => clean(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+const hh = h => String(h % 24).padStart(2, '0') + ':00';
+const span = (a, b) => hh(a) + '–' + (b === 24 ? '24:00' : hh(b));
+
+function modOf(t) {
+  t = clean(t).toLowerCase(); if (!t) return '';
+  if (t === '*' || t === 'all' || t === 'any') return '*';
+  for (const [re, m] of MOD_WORDS) if (re.test(t)) return m;
+  const u = t.toUpperCase(); return MODS.includes(u) ? u : '';
+}
+function daysOf(t) {
+  t = clean(t).toLowerCase(); if (!t) return 'all';
+  if (/all|daily|every|7 ?days|mon\s*-\s*sun|24\/7/.test(t)) return 'all';
+  if (/weekend|sat|sun/.test(t) && !/mon|tue|wed|thu|fri|weekday/.test(t)) return 'weekend';
+  if (/weekday|mon|tue|wed|thu|fri|m-f/.test(t) && !/sat|sun|weekend/.test(t)) return 'weekday';
+  return 'all';
+}
+const dayTypes = d => d === 'all' ? DAY_TYPES.slice() : DAY_TYPES.includes(d) ? [d] : [];
+
+// "07:00", "7", "7pm", "19", "24:00", "midnight", "noon" -> hour 0..24, or null.
+function hourOf(v) {
+  v = clean(v).toLowerCase(); if (v === '') return null;
+  if (v === 'midnight') return 0; if (v === 'noon') return 12;
+  const a = v.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm|a|p)?$/); if (!a) return null;
+  let h = +a[1]; const m = +(a[2] || 0); if (a[3]) { const pm = a[3][0] === 'p'; if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; }
+  if (m >= 30) h += 1; // shifts are modelled by the hour; 17:30 counts the 17:00 hour as covered
+  return h >= 0 && h <= 24 ? h : null;
+}
+// Hours covered by [from, to), wrapping past midnight. from === to means all day.
+function hoursIn(from, to) {
+  from = ((from % 24) + 24) % 24; to = to === 24 ? 24 : ((to % 24) + 24) % 24;
+  const out = []; if (from === to % 24) { for (let h = 0; h < 24; h++) out.push(h); return out; }
+  for (let h = from; h !== to % 24; h = (h + 1) % 24) out.push(h); return out;
+}
+
 function splitCSV(text) {
   text = String(text || '').replace(/^﻿/, ''); const first = text.split(/\r?\n/)[0] || '';
-  const cnt = c => (first.match(new RegExp(c === '\t' ? '\t' : '\\' + c, 'g')) || []).length; const d = [',', '\t', ';', '|'].sort((a, b) => cnt(b) - cnt(a))[0];
+  const cnt = c => first.split(c).length - 1; const d = [',', '\t', '|'].sort((a, b) => cnt(b) - cnt(a))[0];
   const rows = []; let row = [], cur = '', q = false;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
     else if (c === '"') q = true; else if (c === d) { row.push(cur); cur = ''; }
-    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(x => x.trim() !== '')) rows.push(row); row = []; if (rows.length > 60001) break; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(x => x.trim())) rows.push(row); row = []; if (rows.length > 2001) break; }
     else cur += c;
   }
-  row.push(cur); if (row.some(x => x.trim() !== '')) rows.push(row); return rows;
+  row.push(cur); if (row.some(x => x.trim())) rows.push(row); return rows;
 }
-// Returns minutes since 1970 treating the time as written (no time zone), or null.
-function parseTime(v) {
-  v = String(v == null ? '' : v).trim(); if (!v) return null; let y, mo, d, h = 0, mi = 0, a, pm = null;
-  if ((a = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2}))?/))) { y = +a[1]; mo = +a[2]; d = +a[3]; h = +(a[4] || 0); mi = +(a[5] || 0); }
-  else if ((a = v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4}|\d{2})(?:[T,\s]+(\d{1,2}):(\d{2}))?/))) { mo = +a[1]; d = +a[2]; y = +a[3]; if (y < 100) y += 2000; h = +(a[4] || 0); mi = +(a[5] || 0); }
-  else return null;
-  if (/pm\b/i.test(v)) pm = true; else if (/am\b/i.test(v)) pm = false; if (pm === true && h < 12) h += 12; if (pm === false && h === 12) h = 0;
-  const t = Date.UTC(y, mo - 1, d, h, mi), x = new Date(t); if (x.getUTCFullYear() !== y || x.getUTCMonth() !== mo - 1 || x.getUTCDate() !== d || h > 23 || mi > 59) return null; return t / MIN;
-}
-const tstr = m => { const x = new Date(m * MIN); return x.toISOString().slice(0, 16).replace('T', ' '); };
-const SYN = { id: ['accession', 'accessionnumber', 'accessionno', 'studyid', 'study', 'examid', 'orderid', 'id', 'accessionnum'], mod: ['modality', 'mod', 'examtype', 'type'], pri: ['priority', 'urgency', 'prio', 'orderpriority', 'readpriority'], exam: ['exam', 'examname', 'procedure', 'description', 'studydescription', 'bodypart', 'examdescription'], ordered: ['ordered', 'ordertime', 'orderedat', 'received', 'receivedtime', 'receivedat', 'completed', 'examcompleted', 'examcompletetime', 'scantime', 'studytime', 'arrived', 'created'], read: ['read', 'readtime', 'finalized', 'finalizedtime', 'finaltime', 'reported', 'reporttime', 'signed', 'signedtime', 'finaldate', 'readat', 'finalizedat', 'signedat'], rad: ['radiologist', 'reader', 'readingradiologist', 'assignedto', 'assigned', 'physician', 'rad', 'readby', 'owner'], loc: ['location', 'patientclass', 'patienttype', 'setting', 'department', 'source', 'class'] };
-const LOOSE = { id: ['accession'], mod: ['modality'], pri: ['priority', 'urgen'], exam: ['exam', 'procedure'], ordered: ['order', 'received', 'complete'], read: ['final', 'signed', 'read'], rad: ['radiolog', 'reader'], loc: ['location', 'patientclass'] };
+const list = v => String(v || '').split(/[;\/+]|,(?=\s*\S)|\band\b/i).map(s => clean(s, 60)).filter(Boolean);
+
+const SYN = {
+  name: ['radiologist', 'name', 'reader', 'physician', 'doctor'],
+  subs: ['subspecialty', 'subspecialties', 'specialty', 'section', 'division'],
+  sites: ['sites', 'site', 'credentialedsites', 'hospitals', 'privileges', 'facilities', 'locations', 'credentials'],
+  mods: ['modalities', 'modality', 'reads', 'exams'],
+  start: ['shiftstart', 'start', 'from', 'starttime'],
+  end: ['shiftend', 'end', 'to', 'endtime'],
+  shift: ['shift', 'hours', 'shifthours', 'time'],
+  days: ['days', 'schedule', 'daytype', 'workdays'],
+};
 function mapColumns(header) {
-  const keys = header.map(h => String(h).toLowerCase().replace(/[^a-z0-9]/g, '')), used = new Set(), c = {};
+  const keys = header.map(key), used = new Set(), c = {};
   Object.keys(SYN).forEach(f => { const i = keys.findIndex((k, j) => !used.has(j) && SYN[f].includes(k)); if (i >= 0) { c[f] = i; used.add(i); } });
-  Object.keys(LOOSE).forEach(f => { if (c[f] != null) return; const i = keys.findIndex((k, j) => !used.has(j) && k && LOOSE[f].some(w => k.includes(w))); if (i >= 0) { c[f] = i; used.add(i); } });
   return c;
 }
-function parseStudies(csv) {
-  const rows = splitCSV(csv); if (rows.length < 2) return { error: 'The file needs a header row and at least one study.' };
-  const header = rows[0].map(h => h.trim()), c = mapColumns(header), miss = [['id', 'an accession or study ID column'], ['ordered', 'an ordered or received time column']].filter(x => c[x[0]] == null).map(x => x[1]);
-  if (miss.length) return { error: 'Missing ' + miss.join(' and ') + '. Found: ' + header.filter(Boolean).slice(0, 14).join(', ') + '.' };
-  const out = [], seen = new Set(); let skipped = 0, badTime = 0;
-  rows.slice(1, 50001).forEach(r => {
-    const g = f => c[f] == null ? '' : String(r[c[f]] == null ? '' : r[c[f]]).trim(), id = g('id'), o = parseTime(g('ordered'));
-    if (!id) { skipped++; return; } if (o == null) { badTime++; skipped++; return; } if (seen.has(id)) { skipped++; return; } seen.add(id);
-    let rd = parseTime(g('read')); if (rd != null && rd < o) rd = null;
-    out.push({ id, mod: g('mod').toUpperCase().slice(0, 12) || '?', pri: priOf(g('pri')), exam: g('exam').slice(0, 60), ordered: o, read: rd, rad: g('rad').slice(0, 40), loc: locOf(g('loc')) });
+
+// Roster: one row per radiologist per shift. Several rows for one name are fine (a weekday and a weekend shift).
+function parseRoster(csv) {
+  const rows = splitCSV(csv); if (rows.length < 2) return { error: 'The roster needs a header row and at least one radiologist.' };
+  const header = rows[0].map(h => h.trim()), c = mapColumns(header);
+  const miss = [['name', 'a radiologist name'], ['sites', 'credentialed sites'], ['mods', 'modalities']].filter(x => c[x[0]] == null).map(x => x[1]);
+  if (c.shift == null && (c.start == null || c.end == null)) miss.push('shift start and end (or one shift column like 07:00-17:00)');
+  if (miss.length) return { error: 'The roster is missing ' + miss.join(', ') + '. Found: ' + header.filter(Boolean).slice(0, 12).join(', ') + '.' };
+  const shifts = [], problems = [];
+  rows.slice(1, 2001).forEach((r, i) => {
+    const g = f => c[f] == null ? '' : String(r[c[f]] == null ? '' : r[c[f]]).trim(), name = clean(g('name'), 40);
+    if (!name) return;
+    let from, to; if (c.shift != null && g('shift')) { const p = g('shift').split(/\s*(?:-|–|to)\s*/i); from = hourOf(p[0]); to = hourOf(p[1]); } else { from = hourOf(g('start')); to = hourOf(g('end')); }
+    const mods = [...new Set(list(g('mods')).map(modOf).filter(m => m && m !== '*'))], sites = [...new Set(list(g('sites')))];
+    if (from == null || to == null) { problems.push('Row ' + (i + 2) + ' (' + name + '): the shift times could not be read.'); return; }
+    if (!mods.length || !sites.length) { problems.push('Row ' + (i + 2) + ' (' + name + '): no modalities or no sites.'); return; }
+    shifts.push({ name, subs: list(g('subs')), sites, mods, from, to, days: daysOf(g('days')) });
   });
-  if (!out.length) return { error: 'No studies could be read. Times should look like 2026-12-11 14:05 or 12/11/2026 2:05 PM.' };
+  if (!shifts.length) return { error: 'No radiologist rows could be read. ' + problems.slice(0, 3).join(' ') };
   const mapping = {}; Object.keys(c).forEach(f => { mapping[f] = header[c[f]]; });
-  return { studies: out, skipped, badTime, mapping, labels: { id: 'study ID', mod: 'modality', pri: 'priority', exam: 'exam', ordered: 'ordered time', read: 'read time', rad: 'radiologist', loc: 'location' } };
+  return { shifts, problems, mapping };
 }
-function pct(a, p) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); }
-const isNight = m => { const h = new Date(m * MIN).getUTCHours(); return h >= NIGHT_FROM || h < NIGHT_TO; };
-function analyze(studies, sla) {
-  sla = Object.assign({}, DEFAULT_SLA, sla || {}); let asOf = 0; studies.forEach(s => { asOf = Math.max(asOf, s.ordered, s.read || 0); });
-  const open = [], done = [];
-  studies.forEach(s => (s.read != null ? done : open).push(s));
-  const queue = open.map(s => { const w = asOf - s.ordered, t = sla[s.pri], over = Math.max(0, w - t); return { id: s.id, mod: s.mod, pri: s.pri, priLabel: PRIORITIES[s.pri].label, exam: s.exam, loc: s.loc, rad: s.rad, ordered: s.ordered, waiting: Math.round(w), target: t, over: Math.round(over), late: w > t, ratio: Math.round(w / t * 100) / 100 }; })
-    .sort((a, b) => (b.late - a.late) || PRIORITIES[a.pri].rank - PRIORITIES[b.pri].rank || b.over - a.over || b.waiting - a.waiting || a.id.localeCompare(b.id));
-  const byPri = {}; Object.keys(PRIORITIES).forEach(k => {
-    const t = done.filter(s => s.pri === k).map(s => s.read - s.ordered), op = queue.filter(q => q.pri === k);
-    byPri[k] = { label: PRIORITIES[k].label, target: sla[k], read: t.length, p50: pct(t, .5), p90: pct(t, .9), within: t.length ? Math.round(t.filter(x => x <= sla[k]).length / t.length * 100) : null, open: op.length, late: op.filter(q => q.late).length };
+
+function summarize(shifts) {
+  const people = {}, siteNames = {};
+  shifts.forEach(s => {
+    const p = (people[s.name] = people[s.name] || { name: s.name, subs: new Set(), sites: new Set(), mods: new Set(), shifts: [] });
+    s.subs.forEach(x => p.subs.add(x)); s.sites.forEach(x => { p.sites.add(x); siteNames[key(x)] = siteNames[key(x)] || x; }); s.mods.forEach(x => p.mods.add(x));
+    p.shifts.push({ days: s.days, from: s.from, to: s.to });
   });
-  const locs = {}; studies.forEach(s => { const l = (locs[s.loc] = locs[s.loc] || { n: 0, stat: 0 }); l.n++; if (s.pri === 'stat') l.stat++; });
-  const where = Object.keys(locs).map(k => ({ loc: k, n: locs[k].n, stat: locs[k].stat, share: Math.round(locs[k].stat / locs[k].n * 100) })).sort((a, b) => b.n - a.n);
-  const rads = {}; studies.forEach(s => { if (!s.rad) return; const r = (rads[s.rad] = rads[s.rad] || { name: s.rad, read: 0, open: 0 }); if (s.read != null) r.read++; else r.open++; });
-  const radList = Object.keys(rads).map(k => rads[k]).sort((a, b) => b.read - a.read || a.name.localeCompare(b.name)), tr = radList.reduce((s, r) => s + r.read, 0);
-  radList.forEach(r => { r.share = tr ? Math.round(r.read / tr * 100) : 0; r.even = radList.length ? Math.round(100 / radList.length) : 0; });
-  const nightT = done.filter(s => isNight(s.ordered)).map(s => (s.read - s.ordered) / (sla[s.pri] || 1)), dayT = done.filter(s => !isNight(s.ordered)).map(s => (s.read - s.ordered) / (sla[s.pri] || 1));
-  const unassigned = queue.filter(q => !q.rad).length, late = queue.filter(q => q.late);
-  return { asOf, asOfStr: tstr(asOf), sla, total: studies.length, read: done.length, open: queue.length, late: late.length, lateStat: late.filter(q => q.pri === 'stat').length, queue, byPri, where, rads: radList, unassigned,
-    night: { n: nightT.length, ratio: nightT.length ? Math.round(pct(nightT, .5) * 100) / 100 : null }, day: { n: dayT.length, ratio: dayT.length ? Math.round(pct(dayT, .5) * 100) / 100 : null } };
+  const radiologists = Object.values(people).map(p => ({ name: p.name, subspecialties: [...p.subs], sites: [...p.sites], modalities: [...p.mods], shifts: p.shifts.map(x => DAY_LABEL[x.days] ? DAY_LABEL[x.days] + ' ' + span(x.from, x.to) : 'every day ' + span(x.from, x.to)) }));
+  return { radiologists, sites: Object.values(siteNames) };
 }
-// Gives open studies with no radiologist to whoever has the fewest open, only among names in the file.
-function assign(queue, rads, limit) {
-  const names = rads.map(r => r.name); if (names.length < 2) return {}; const load = {}; rads.forEach(r => { load[r.name] = r.open; }); const out = {};
-  queue.slice(0, limit).forEach(q => { if (q.rad) { out[q.id] = q.rad; return; } const n = names.slice().sort((a, b) => load[a] - load[b] || a.localeCompare(b))[0]; out[q.id] = n; load[n]++; });
+
+// Finds the roster's own spelling for a site or a person, so a note that says "St Mary's" or "Patel" lands on one entry.
+function matcher(names) {
+  const ks = names.map(n => [n, key(n), key(n.replace(/^dr\.?\s+/i, ''))]);
+  return v => {
+    const k = key(v), k2 = key(String(v || '').replace(/^dr\.?\s+/i, '')); if (!k) return null;
+    let hit = ks.filter(([, a, b]) => a === k || b === k2); if (hit.length === 1) return hit[0][0];
+    hit = ks.filter(([n]) => { const words = n.toLowerCase().replace(/^dr\.?\s+/, '').split(/[^a-z0-9']+/).filter(w => w.length > 2); return words.some(w => key(w) === k2) || (k2.length > 3 && (key(n).includes(k2))); });
+    return hit.length === 1 ? hit[0][0] : null;
+  };
+}
+
+function noteLines(notes) {
+  return String(notes || '').split(/\r?\n/).map(s => clean(s, 300)).map((text, i) => ({ line: i + 1, text })).filter(x => x.text && !/^#/.test(x.text)).slice(0, 200);
+}
+
+// Checks a structured reading of the notes against the roster and the note lines. Anything that names an unknown site or person,
+// an unknown modality, a bad hour or a note line that does not exist is dropped and reported, never guessed.
+function validate(ex, ctx) {
+  ex = ex || {}; const siteOf = matcher(ctx.summary.sites), personOf = matcher(ctx.summary.radiologists.map(r => r.name));
+  const lines = new Set(ctx.lines.map(l => l.line)), rejected = [];
+  const lineOf = (x, what) => { const n = parseInt(x && x.line, 10); if (lines.has(n)) return n; rejected.push(what + ': it does not point to a note line.'); return null; };
+  const hour = (v, d) => { if (v == null || v === '') return d; const h = typeof v === 'number' ? v : hourOf(v); return h == null || h < 0 || h > 24 ? null : Math.round(h); };
+  const arr = v => Array.isArray(v) ? v : v == null || v === '' ? [] : [v];
+
+  const needs = [];
+  arr(ex.needs).slice(0, 60).forEach(n => {
+    const what = 'Need "' + clean(n && n.site, 30) + ' ' + clean(n && n.modality, 10) + '"', site = siteOf(n && n.site), mods = arr(n && (n.modalities || n.modality)).map(modOf).filter(Boolean);
+    const from = hour(n && n.from, 0), to = hour(n && n.to, 24), line = lineOf(n, what);
+    if (line == null) return; if (!site) { rejected.push(what + ': the site is not on the roster.'); return; }
+    if (!mods.length || mods.includes('*')) { rejected.push(what + ': name each modality.'); return; }
+    if (from == null || to == null) { rejected.push(what + ': the hours could not be read.'); return; }
+    mods.forEach(m => needs.push({ site, modality: m, from, to, days: daysOf(n.days), line }));
+  });
+
+  const limits = [];
+  arr(ex.limits).slice(0, 40).forEach(x => {
+    const who = personOf(x && x.radiologist), what = 'Limit for "' + clean(x && x.radiologist, 30) + '"', line = lineOf(x, what);
+    if (line == null) return; if (!who) { rejected.push(what + ': that name is not on the roster.'); return; }
+    const type = x.type === 'only' ? 'only' : x.type === 'not' ? 'not' : null; if (!type) { rejected.push(what + ': type must be "only" or "not".'); return; }
+    const mods = arr(x.modalities || x.modality).map(modOf).filter(Boolean); if (!mods.length) { rejected.push(what + ': no modality.'); return; }
+    const sites = arr(x.sites || x.site).map(siteOf); if (sites.some(s => !s)) { rejected.push(what + ': a site is not on the roster.'); return; }
+    const from = hour(x.from, 0), to = hour(x.to, 24); if (from == null || to == null) { rejected.push(what + ': the hours could not be read.'); return; }
+    limits.push({ radiologist: who, type, modalities: [...new Set(mods)], sites, from, to, days: daysOf(x.days), line });
+  });
+
+  const priorities = [];
+  arr(ex.priorities).slice(0, 40).forEach(p => {
+    const site = siteOf(p && p.site), what = 'Priority for "' + clean(p && p.site, 30) + '"', line = lineOf(p, what), pr = PRI[key(p && p.priority)];
+    if (line == null) return; if (!site) { rejected.push(what + ': the site is not on the roster.'); return; } if (!pr) { rejected.push(what + ': priority must be STAT, urgent or routine.'); return; }
+    priorities.push({ site, setting: clean(p.setting, 30) || 'All', modality: modOf(p.modality) || '*', priority: pr, detail: clean(p.detail, 80), line });
+  });
+
+  const questions = [];
+  arr(ex.questions).slice(0, 25).forEach(q => { const text = clean(q && (q.question || q), 300); if (!text) return; const n = parseInt(q && q.line, 10); questions.push({ question: text, line: lines.has(n) ? n : null, from: 'notes' }); });
+  return { needs, limits, priorities, questions, rejected, summary: clean(ex.summary, 400) };
+}
+
+// Who can read this modality at this site, in this hour, on this kind of day, after the note limits.
+function readers(ctx, limits, site, mod, dt, h) {
+  const out = new Set();
+  ctx.shifts.forEach(s => {
+    if (!s.mods.includes(mod) || !s.sites.some(x => key(x) === key(site))) return;
+    if (!dayTypes(s.days).includes(dt) || !hoursIn(s.from, s.to).includes(h)) return;
+    const blocked = limits.some(l => l.radiologist === s.name && dayTypes(l.days).includes(dt) && hoursIn(l.from, l.to).includes(h) && (!l.sites.length || l.sites.some(x => key(x) === key(site))) &&
+      (l.type === 'only' ? !l.modalities.includes(mod) && !l.modalities.includes('*') : l.modalities.includes(mod) || l.modalities.includes('*')));
+    if (!blocked) out.add(s.name);
+  });
+  return [...out].sort();
+}
+
+// Splits 24 hours into runs where the test gives the same answer. Runs that wrap past midnight are joined.
+function runs(fn) {
+  const v = []; for (let h = 0; h < 24; h++) v.push(fn(h));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), out = []; let start = 0;
+  for (let h = 1; h <= 24; h++) if (h === 24 || !same(v[h], v[start])) { out.push({ from: start, to: h, value: v[start] }); start = h; }
+  if (out.length > 1 && same(out[0].value, out[out.length - 1].value)) { const last = out.pop(); out[0] = { from: last.from, to: out[0].to, value: last.value }; }
   return out;
 }
-const why = q => q.priLabel + ' ' + (q.exam || q.mod) + ' from ' + q.loc + ' waiting ' + mdur(q.waiting) + (q.late ? ', ' + mdur(q.over) + ' past its ' + mdur(q.target) + ' target' : ', within its ' + mdur(q.target) + ' target');
-function makeSample() {
-  const END = parseTime('2026-12-11 07:40'); let s = 20261211; const R = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }, pick = a => a[Math.floor(R() * a.length)];
-  const rads = ['Dr. Alvarez', 'Dr. Brooks', 'Dr. Chen', 'Dr. Dube'], exams = { CT: ['CT head w/o contrast', 'CT abdomen pelvis', 'CT chest PE'], XR: ['XR chest 1 view', 'XR ankle', 'XR abdomen'], MR: ['MRI brain', 'MRI lumbar spine'], US: ['US abdomen', 'US renal'] };
-  const rows = [['Accession', 'Modality', 'Priority', 'Exam', 'Ordered', 'Finalized', 'Radiologist', 'Patient class']];
-  for (let i = 0; i < 140; i++) {
-    const ord = END - Math.floor(R() * 36 * 60), loc = R() < .35 ? 'ED' : R() < .55 ? 'Inpatient' : 'Outpatient', mod = pick(['CT', 'CT', 'XR', 'XR', 'MR', 'US']);
-    const pri = loc === 'ED' ? (R() < .6 ? 'STAT' : R() < .5 ? 'Urgent' : 'Routine') : loc === 'Inpatient' ? (R() < .3 ? 'STAT' : R() < .4 ? 'Urgent' : 'Routine') : (R() < .04 ? 'STAT' : R() < .1 ? 'Urgent' : 'Routine');
-    const night = isNight(ord), base = pri === 'STAT' ? 35 : pri === 'Urgent' ? 150 : 700, tat = Math.round(base * (0.4 + R() * 1.2) * (night ? 1.6 : 1) * (loc === 'ED' && pri === 'STAT' && R() < .12 ? 3 : 1));
-    const stuck = pri !== 'Routine' && ord < END - 70 && ord > END - 600 && R() < .3, rd = ord + tat, rad = R() < .5 ? 'Dr. Brooks' : pick(rads), done = rd <= END - 5 && !stuck;
-    rows.push(['ACC' + (880100 + i), mod, pri, pick(exams[mod]), tstr(ord), done ? tstr(rd) : '', done || R() < .6 ? rad : '', loc]);
-  }
-  return rows.map(r => r.map(x => /[",\n]/.test(String(x)) ? '"' + String(x).replace(/"/g, '""') + '"' : x).join(',')).join('\n') + '\n';
+
+function priorityFor(ctx, priorities, site, mod) {
+  return priorities.filter(p => key(p.site) === key(site) && (p.modality === '*' || p.modality === mod));
 }
+
+// Everything the practice signs off on, computed from the roster plus the validated reading of the notes.
+function build(ctx, ex, source) {
+  const v = validate(ex, ctx), combos = new Map();
+  ctx.shifts.forEach(s => s.sites.forEach(site => s.mods.forEach(m => combos.set(key(site) + '|' + m, { site: ctx.summary.sites.find(x => key(x) === key(site)) || site, modality: m }))));
+  v.needs.forEach(n => combos.set(key(n.site) + '|' + n.modality, { site: n.site, modality: n.modality }));
+  const order = [...combos.values()].sort((a, b) => a.site.localeCompare(b.site) || MODS.indexOf(a.modality) - MODS.indexOf(b.modality));
+
+  const rules = [], gaps = [];
+  order.forEach(({ site, modality }) => DAY_TYPES.forEach(dt => {
+    const needsHere = v.needs.filter(n => key(n.site) === key(site) && n.modality === modality && dayTypes(n.days).includes(dt));
+    const needLine = h => { const n = needsHere.find(x => hoursIn(x.from, x.to).includes(h)); return n ? n.line : null; };
+    runs(h => ({ who: readers(ctx, v.limits, site, modality, dt, h), need: needLine(h) })).forEach(r => {
+      const pri = priorityFor(ctx, v.priorities, site, modality);
+      if (r.value.who.length) rules.push({ site, modality, days: dt, from: r.from, to: r.to, readers: r.value.who, priority: pri.map(p => (p.setting !== 'All' ? p.setting + ' ' : '') + p.priority + (p.detail ? ' (' + p.detail + ')' : '')).join('; '), line: r.value.need });
+      if (r.value.need != null && r.value.who.length <= 1) gaps.push({ site, modality, days: dt, from: r.from, to: r.to, hours: (r.to - r.from + 24) % 24 || 24, kind: r.value.who.length ? 'one reader' : 'no reader', reader: r.value.who[0] || '', line: r.value.need });
+    });
+  }));
+  gaps.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'no reader' ? -1 : 1) || b.hours - a.hours);
+
+  const used = new Set([...v.needs, ...v.limits, ...v.priorities].map(x => x.line).concat(v.questions.map(q => q.line)));
+  const questions = v.questions.slice();
+  group(gaps, 'no reader').forEach(g => questions.push({ question: 'Who reads ' + g.where + ' on ' + DAY_LABEL[g.days] + ' ' + span(g.from, g.to) + '? Nobody on the roster is credentialed and on shift then.', line: g.lines[0], from: 'gap' }));
+  if (source !== 'roster') ctx.lines.filter(l => !used.has(l.line)).forEach(l => questions.push({ question: 'Note line ' + l.line + ' did not become a rule: "' + l.text + '". What should it change, if anything?', line: l.line, from: 'unused' }));
+  ctx.problems.forEach(p => questions.push({ question: p + ' Can you send this row again?', line: null, from: 'roster' }));
+
+  const out = { source, summary: v.summary, rules, gaps, questions, needs: v.needs, limits: v.limits, priorities: v.priorities, rejected: v.rejected,
+    counts: { radiologists: ctx.summary.radiologists.length, sites: ctx.summary.sites.length, rules: rules.length, needs: v.needs.length, gapHours: gaps.filter(g => g.kind === 'no reader').reduce((s, g) => s + g.hours * (g.days === 'weekday' ? 5 : 2), 0), gaps: gaps.filter(g => g.kind === 'no reader').length, thin: gaps.filter(g => g.kind === 'one reader').length, questions: questions.length } };
+  out.signoff = signoff(ctx, out); out.csv = rulesCSV(out); return out;
+}
+
+// Joins gaps that share the same hours (and, for single-reader stretches, the same reader) into one line:
+// "CT, XR at Harbor General and CT at Northside Medical, weekends 20:00–22:00".
+function group(gaps, kind) {
+  const m = new Map();
+  gaps.filter(g => g.kind === kind).forEach(g => {
+    const k = [g.days, g.from, g.to, g.reader].join('|'); if (!m.has(k)) m.set(k, { days: g.days, from: g.from, to: g.to, hours: g.hours, reader: g.reader, sites: new Map(), lines: [] });
+    const x = m.get(k); if (!x.sites.has(g.site)) x.sites.set(g.site, []); x.sites.get(g.site).push(g.modality); if (!x.lines.includes(g.line)) x.lines.push(g.line);
+  });
+  return [...m.values()].map(x => Object.assign(x, { where: [...x.sites].map(([s, ms]) => ms.join(', ') + ' at ' + s).join(' and '), sites: [...x.sites].map(([site, mods]) => ({ site, mods })) }))
+    .sort((a, b) => b.hours * b.sites.length - a.hours * a.sites.length);
+}
+
+function rulesCSV(o) {
+  const q = x => /[",\n]/.test(String(x)) ? '"' + String(x).replace(/"/g, '""') + '"' : String(x);
+  return [['Site', 'Modality', 'Days', 'From', 'To', 'Readers', 'Priority', 'Note line']].concat(o.rules.map(r => [r.site, r.modality, DAY_LABEL[r.days], hh(r.from), r.to === 24 ? '24:00' : hh(r.to), r.readers.join('; '), r.priority, r.line || ''])).map(r => r.map(q).join(',')).join('\n') + '\n';
+}
+
+function signoff(ctx, o) {
+  const L = [], who = n => n.join(', ');
+  L.push('Draft routing rules for sign-off'); L.push('Built from the roster (' + ctx.summary.radiologists.length + ' radiologists, ' + ctx.summary.sites.length + ' sites) and the coverage notes. Please confirm each line or mark what should change.'); L.push('');
+  ctx.summary.sites.forEach(site => {
+    const rs = o.rules.filter(r => key(r.site) === key(site)); if (!rs.length) return; L.push(site.toUpperCase());
+    rs.forEach(r => L.push('- ' + r.modality + ', ' + DAY_LABEL[r.days] + ' ' + span(r.from, r.to) + ': ' + who(r.readers) + (r.priority ? '. Priority: ' + r.priority : '') + '.'));
+    L.push('');
+  });
+  if (o.priorities.length) { L.push('PRIORITY'); o.priorities.forEach(p => L.push('- ' + p.site + (p.setting !== 'All' ? ' ' + p.setting : '') + (p.modality !== '*' ? ' ' + p.modality : '') + ' studies are ' + p.priority + (p.detail ? ' (' + p.detail + ')' : '') + '. From note line ' + p.line + '.')); L.push(''); }
+  if (o.limits.length) { L.push('READER LIMITS'); o.limits.forEach(l => L.push('- ' + l.radiologist + (l.type === 'only' ? ' reads only ' : ' does not read ') + (l.modalities.includes('*') ? 'any studies' : l.modalities.join(', ')) + (l.sites.length ? ' at ' + l.sites.join(', ') : '') + (l.from === 0 && l.to === 24 ? '' : ' ' + span(l.from, l.to)) + (l.days !== 'all' ? ' on ' + DAY_LABEL[l.days] : '') + '. From note line ' + l.line + '.')); L.push(''); }
+  L.push('COVERAGE GAPS'); if (!o.gaps.some(x => x.kind === 'no reader')) L.push('- None found against the coverage the notes ask for.');
+  group(o.gaps, 'no reader').forEach(x => L.push('- No reader for ' + x.where + ', ' + DAY_LABEL[x.days] + ' ' + span(x.from, x.to) + '.'));
+  group(o.gaps, 'one reader').filter(x => x.hours >= 4).forEach(x => L.push('- Only ' + x.reader + ' covers ' + x.where + ', ' + DAY_LABEL[x.days] + ' ' + span(x.from, x.to) + '. Who backs them up?'));
+  L.push(''); L.push('Hours are on the hour, a shift that ends at 17:30 counts the 17:00 hour, and weekday and weekend are the only day types.');
+  return L.join('\n') + '\n';
+}
+
 function prepare(body) {
-  body = body || {}; let st = body.studies, sla = body.sla || {};
-  if (!Array.isArray(st) || !st.length) st = parseStudies(makeSample()).studies;
-  if (st.length > 50000) return { error: 'More than 50,000 studies.' };
-  st = st.map(s => ({ id: String(s.id || '').slice(0, 40), mod: String(s.mod || '?').slice(0, 12), pri: PRIORITIES[s.pri] ? s.pri : priOf(s.pri), exam: String(s.exam || '').slice(0, 60), ordered: Number.isFinite(+s.ordered) && s.ordered !== null ? +s.ordered : null, read: s.read == null || !Number.isFinite(+s.read) ? null : +s.read, rad: String(s.rad || '').slice(0, 40), loc: String(s.loc || 'Unknown').slice(0, 24) })).filter(s => s.id && s.ordered != null);
-  if (!st.length) return { error: 'No valid studies in that request.' };
-  const cl = {}; Object.keys(DEFAULT_SLA).forEach(k => { const v = +sla[k]; cl[k] = v >= 5 && v <= 20160 ? Math.round(v) : DEFAULT_SLA[k]; });
-  return { ctx: { studies: st, sla: cl, rules: analyze(st, cl) } };
+  body = body || {};
+  const roster = typeof body.roster === 'string' && body.roster.trim() ? body.roster : S.ROSTER, notes = typeof body.notes === 'string' ? body.notes : (body.roster ? '' : S.NOTES);
+  const r = parseRoster(roster); if (r.error) return { error: r.error };
+  const ctx = { shifts: r.shifts, problems: r.problems, mapping: r.mapping, summary: summarize(r.shifts), lines: noteLines(notes), notes, isSample: roster.trim() === S.ROSTER.trim() && String(notes).trim() === S.NOTES.trim() };
+  return { ctx };
 }
-module.exports = { PRIORITIES, DEFAULT_SLA, NIGHT_FROM, NIGHT_TO, mdur, tstr, parseTime, splitCSV, mapColumns, parseStudies, analyze, assign, why, makeSample, prepare, priOf, locOf, isNight };
+// The result without a model: the sample gets a stored reading of its notes, anything else gets roster-only rules.
+function base(ctx) {
+  return ctx.isSample ? build(ctx, S.READING, 'sample') : build(ctx, {}, 'roster');
+}
 
-;return module.exports})();
-const AGENT=(function(){const module={exports:{}};const exports=module.exports;const require=function(n){return /domain/.test(n)?DOMAIN:{makeClient:function(){throw new Error("no model in the browser")}}};'use strict';
-// The agent reads the open studies with tools and decides the order inside each group. Late STAT studies always stay ahead of late urgent
-// ones, and late studies ahead of studies still inside their target. Waiting times, targets and radiologists come from the export;
-// the server only assigns radiologists whose names appear in the file.
-const { makeClient } = require('./llm'); const D = require('./domain');
-const PLAN_SIZE = 15;
-const TOOLS = [
-  { name: 'get_summary', description: 'Open and read counts, how many open studies are past target, the clock used, and targets in minutes.', input_schema: { type: 'object', properties: {} } },
-  { name: 'list_open', description: 'Open studies in rule order: id, modality, exam, priority, location, minutes waiting, target, minutes past target, radiologist. Optionally filter by priority: stat, urgent, routine.', input_schema: { type: 'object', properties: { priority: { type: 'string', enum: ['stat', 'urgent', 'routine'] }, limit: { type: 'integer' } } } },
-  { name: 'get_study', description: 'One open study by id.', input_schema: { type: 'object', properties: { study: { type: 'string' } }, required: ['study'] } },
-  { name: 'turnaround', description: 'Median and 90th percentile minutes from order to final read for studies already read, by priority, and the share that met target.', input_schema: { type: 'object', properties: {} } },
-  { name: 'workload', description: 'Per radiologist: studies read, studies open, share of all reads against an even share. Also how often each location marks studies STAT.', input_schema: { type: 'object', properties: {} } },
-  { name: 'submit_plan', description: 'Submit once. "order" is a list of {study, reason}: study is an id from list_open, reason is one plain sentence. "summary" is one plain sentence. If a question was asked, put the answer in "answer".', input_schema: { type: 'object', properties: { order: { type: 'array', items: { type: 'object', properties: { study: { type: 'string' }, reason: { type: 'string' } }, required: ['study'] } }, summary: { type: 'string' }, answer: { type: 'string' } }, required: ['order'] } },
-];
-const SYSTEM = `You help a radiology lead decide which open studies need a reader first. The clock is the latest time in the export and the targets are editable assumptions, not clinical standards.
-
-Rules:
-- Read the summary and the open list with the tools before you decide. Use turnaround and workload when you explain why a group is slow.
-- Only name studies that list_open returned.
-- Studies already past target stay ahead of studies still inside target. Among late studies, STAT stays ahead of urgent, and urgent ahead of routine.
-- Waiting times and targets come from the export. Never estimate a number yourself.
-- Plain language, no exclamation marks, no clinical advice. Finish by calling submit_plan once.`;
-function runTool(name, input, ctx) {
-  input = input || {}; const A = ctx.rules;
-  if (name === 'get_summary') return { as_of: A.asOfStr, studies: A.total, read: A.read, open: A.open, open_past_target: A.late, stat_open_past_target: A.lateStat, targets_minutes: A.sla, open_without_radiologist: A.unassigned };
-  if (name === 'list_open') { const lim = Math.max(1, Math.min(+input.limit || 25, 40)); return { studies: A.queue.filter(q => !input.priority || q.pri === input.priority).slice(0, lim).map(q => ({ study: q.id, modality: q.mod, exam: q.exam, priority: q.priLabel, location: q.loc, minutes_waiting: q.waiting, target_minutes: q.target, minutes_past_target: q.over, radiologist: q.rad || 'unassigned' })), total_open: A.open }; }
-  if (name === 'get_study') { const q = A.queue.find(x => x.id === String(input.study)); return q ? { study: q.id, modality: q.mod, exam: q.exam, priority: q.priLabel, location: q.loc, minutes_waiting: q.waiting, target_minutes: q.target, minutes_past_target: q.over, radiologist: q.rad || 'unassigned' } : { error: 'No open study with that id.' }; }
-  if (name === 'turnaround') return { by_priority: Object.keys(A.byPri).map(k => { const b = A.byPri[k]; return { priority: b.label, target_minutes: b.target, read: b.read, median_minutes: b.p50 == null ? null : Math.round(b.p50), p90_minutes: b.p90 == null ? null : Math.round(b.p90), percent_within_target: b.within }; }) };
-  if (name === 'workload') return { radiologists: A.rads.map(r => ({ name: r.name, read: r.read, open: r.open, share_of_reads_percent: r.share, even_share_percent: r.even })), stat_share_by_location: A.where.map(w => ({ location: w.loc, studies: w.n, stat_percent: w.share })) };
-  return { error: 'Unknown tool.' };
-}
-const describe = (n, i, o) => n === 'get_summary' ? 'Read ' + o.studies + ' studies' : n === 'list_open' ? 'Read ' + (o.studies || []).length + ' of ' + (o.total_open || 0) + ' open studies' : n === 'get_study' ? 'Looked at ' + (i.study || '?') : n === 'turnaround' ? 'Read turnaround by priority' : n === 'workload' ? 'Read radiologist workload' : n;
-const grp = q => (q.late ? 0 : 3) + D.PRIORITIES[q.pri].rank;
-function assemble(ctx, ids, reasons, source, summary, answer) {
-  const A = ctx.rules, by = {}; A.queue.forEach(q => { by[q.id] = q; }); const first = ids.slice(0, PLAN_SIZE).map(id => by[id]), asg = D.assign(first, A.rads, PLAN_SIZE);
-  const items = first.map(q => ({ study: q.id, mod: q.mod, exam: q.exam, priority: q.priLabel, pri: q.pri, loc: q.loc, waiting: q.waiting, target: q.target, over: q.over, late: q.late, assignee: asg[q.id] || q.rad || '', why: D.why(q), reason: reasons[q.id] || '' }));
-  return { source, items, lateCovered: items.filter(i => i.late).length, summary, answer };
-}
-function order(ctx, rank) { return ctx.rules.queue.slice().sort((a, b) => grp(a) - grp(b) || ((rank[a.id] == null ? 9999 : rank[a.id]) - (rank[b.id] == null ? 9999 : rank[b.id])) || b.over - a.over || b.waiting - a.waiting).map(q => q.id); }
-function build(ctx, sub, source) {
-  sub = sub || {}; const known = new Set(ctx.rules.queue.map(q => q.id)), rank = {}, reasons = {};
-  (Array.isArray(sub.order) ? sub.order : []).forEach((x, i) => { const id = String(x && x.study); if (known.has(id) && rank[id] == null) { rank[id] = i; reasons[id] = String(x.reason || '').slice(0, 200); } });
-  return assemble(ctx, order(ctx, rank), reasons, source, String(sub.summary || '').slice(0, 300), String(sub.answer || '').slice(0, 500));
-}
-function basePlan(ctx) { return assemble(ctx, order(ctx, {}), {}, 'rules', '', ''); }
-async function runAgent(o) {
-  const ctx = o.ctx, client = o.client || makeClient(o.llm, { fetchImpl: o.fetchImpl, sleep: o.sleep }), maxTurns = o.maxTurns || 9, A = ctx.rules;
-  client.start(SYSTEM, TOOLS, A.total + ' studies as of ' + A.asOfStr + '; ' + A.open + ' open, ' + A.late + ' past target.\n\n' + (o.question ? 'Question from the radiology lead: ' + String(o.question).slice(0, 400) + '\n\n' : '') + 'Read the open studies with the tools, then submit your plan.');
-  const trace = [], usage = { input: 0, output: 0 }; let sub = null;
-  for (let t = 0; t < maxTurns && !sub; t++) {
-    const x = await client.step(); usage.input += x.usage.input; usage.output += x.usage.output;
-    if (!x.calls.length) { client.nudge('Call submit_plan now.'); continue; }
-    const results = [];
-    for (const c of x.calls) {
-      if (c.name === 'submit_plan') { sub = c.input || {}; trace.push({ tool: 'submit_plan', note: 'Plan submitted' }); results.push({ id: c.id, content: 'Received.' }); continue; }
-      const out = runTool(c.name, c.input || {}, ctx); trace.push({ tool: c.name, input: c.input || {}, note: describe(c.name, c.input || {}, out) }); results.push({ id: c.id, content: JSON.stringify(out).slice(0, 5000) });
-    }
-    client.addResults(results);
-  }
-  if (!sub) { const b = basePlan(ctx); b.note = 'The agent did not finish, so this is the rule-based plan.'; return { plan: b, trace, usage }; }
-  return { plan: build(ctx, sub, 'agent'), trace, usage, model: client.label };
-}
-module.exports = { TOOLS, SYSTEM, PLAN_SIZE, runTool, basePlan, build, runAgent };
+module.exports = { SAMPLE: S, group, MODS, DAY_TYPES, DAY_LABEL, modOf, daysOf, hourOf, hoursIn, splitCSV, parseRoster, summarize, noteLines, validate, readers, runs, build, base, prepare, span, hh };
 
 ;return module.exports})();
 
-const D=DOMAIN,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let data,A,api='',planIds=null,planReason={},planAsg={};
-function load(d){data=d;recalc();planIds=null;planReason={};planAsg={};$('planout').style.display='none';$('steps').innerHTML='';['stat','urgent','routine'].forEach(k=>$('sl_'+k).value=data.sla[k]);paint()}
-function recalc(){A=D.analyze(data.studies,data.sla)}
-function row(q){const cap=q.target*3,wp=Math.min(q.waiting/cap*100,100),tp=100/3,cls=q.late?(q.pri==='stat'?'hot':'late'):'';
- return '<div class="st"><div class="h"><span class="tag '+q.pri+'">'+q.priLabel+'</span><b>'+esc(q.exam||q.mod)+'</b><span class="m">'+esc(q.id)+' · '+esc(q.loc)+' · '+esc(planAsg[q.id]||q.rad||'unassigned')+'</span>'+(planReason[q.id]?'<span class="why">'+esc(planReason[q.id])+'</span>':'')+'</div><div class="w '+cls+'">'+(q.late?D.mdur(q.over)+' past':D.mdur(q.waiting)+' waiting')+'<span class="m" style="text-align:right">target '+D.mdur(q.target)+'</span></div><div class="tl" role="img" aria-label="waiting '+D.mdur(q.waiting)+' of target '+D.mdur(q.target)+'"><i class="'+cls+'" style="width:'+wp+'%"></i><u style="left:'+tp+'%"></u></div></div>'}
-function list(){let rows=A.queue;if(planIds){const by={};rows.forEach(r=>by[r.id]=r);rows=planIds.map(i=>by[i]).filter(Boolean)}else rows=rows.slice(0,15);
- $('ql').innerHTML=rows.length?rows.map(row).join(''):'<p class="s">Every study in this file has been read.</p>'}
-function paint(){const e=A.where.find(w=>w.loc==='ED'),top=A.rads[0];
- $('sub').textContent='Which open studies are past their target, who is carrying the reads, and where STAT has stopped meaning much. Clock: '+A.asOfStr+', the latest time in the file.';
- $('nums').innerHTML='<div><b class="r">'+A.late+'</b><span>of '+A.open+' open studies past target</span></div>'+(e?'<div><b>'+e.share+'%</b><span>of ED studies marked STAT</span></div>':'')+(top&&A.rads.length>1?'<div><b>'+top.share+'%</b><span>of reads by one radiologist, even share '+top.even+'%</span></div>':'');
- $('qsub').textContent=planIds?'In the agent’s order. Studies past target stay ahead of the rest.':'The first 15 of '+A.open+' open studies. Past target first, STAT before urgent before routine. The line marks the target.';
- $('tat').innerHTML='<thead><tr><th>Priority</th><th class="n">Target</th><th class="n">Read</th><th class="n">Median</th><th class="n">90th pct</th><th class="n">Within target</th><th class="n">Open, late</th></tr></thead><tbody>'+Object.keys(A.byPri).map(k=>{const b=A.byPri[k];return '<tr><td><span class="tag '+k+'">'+b.label+'</span></td><td class="n">'+D.mdur(b.target)+'</td><td class="n">'+b.read+'</td><td class="n">'+(b.p50==null?'n/a':D.mdur(b.p50))+'</td><td class="n">'+(b.p90==null?'n/a':D.mdur(b.p90))+'</td><td class="n">'+(b.within==null?'n/a':b.within+'%')+'</td><td class="n">'+b.open+', '+b.late+'</td></tr>'}).join('')+'</tbody>';
- $('rads').innerHTML=A.rads.length?A.rads.map(r=>'<div><span><b>'+esc(r.name)+'</b></span><b class="m">'+r.share+'%</b><span class="m">'+r.read+' read, '+r.open+' open</span><span class="bar"><i class="'+(r.share>=r.even*1.5?'x':'')+'" style="width:'+r.share+'%"></i><u style="left:'+r.even+'%"></u></span></div>').join(''):'<p class="small">No radiologist names in this file.</p>';
- $('locs').innerHTML=A.where.map(w=>'<div><span><b>'+esc(w.loc)+'</b></span><b class="m">'+w.share+'%</b><span class="m">'+w.stat+' of '+w.n+' studies</span><span class="bar"><i class="'+(w.share>=50?'x':'')+'" style="width:'+w.share+'%"></i></span></div>').join('');
- $('nd').textContent=A.night.ratio!=null&&A.day.ratio!=null?'Studies ordered between 8 pm and 7 am took a median of '+Math.round(A.night.ratio*100)+'% of their target to read. Daytime studies took '+Math.round(A.day.ratio*100)+'%.':'';
- list()}
-async function setApi(u){api=(u||'').replace(/\/+$/,'');$('apiurl').value=api;const a=$('amode');if(!api){a.textContent='Rule-based in your browser. Connect a backend and an AI agent orders the worklist.';$('code').style.display='none';return}
- try{const j=await(await fetch(api+'/api/agent')).json();$('code').style.display=j.needsCode?'':'none';a.textContent=j.enabled?'AI agent on ('+j.provider+', '+j.model+'). It reads the worklist and orders it.':'Backend connected, but no model key is set there. You get the rule-based order.'}catch(e){a.textContent='Could not reach that backend. Check the address.'}}
-$('conbtn').onclick=()=>{const u=$('apiurl').value.trim();try{localStorage.setItem('wl_api',u)}catch(e){}setApi(u)};
-$('slago').onclick=()=>{const s={};['stat','urgent','routine'].forEach(k=>{const v=+$('sl_'+k).value;s[k]=v>=5&&v<=20160?Math.round(v):D.DEFAULT_SLA[k]});data.sla=s;load(data)};
-function planPaint(P){let h='';if(P.answer)h+='<div><b>Answer:</b> '+esc(P.answer)+'</div>';if(P.summary)h+='<div style="margin-top:6px">'+esc(P.summary)+'</div>';
- h+='<ol>'+P.items.map(i=>'<li><b>'+esc(i.study)+'</b>: '+esc(i.why)+(i.assignee?'. Assign to '+esc(i.assignee):'')+'.'+(i.reason?' '+esc(i.reason):'')+'</li>').join('')+'</ol><div>'+P.lateCovered+' of these '+P.items.length+' are already past target.</div>';
- const el=$('planout');el.innerHTML=h;el.style.display='block';planIds=P.items.map(i=>i.study);planReason={};planAsg={};P.items.forEach(i=>{planReason[i.study]=i.reason;planAsg[i.study]=i.assignee});list();$('qsub').textContent='In the agent’s order. Studies past target stay ahead of the rest.'}
-const body=()=>({studies:data.studies,sla:data.sla,question:$('q').value,code:$('code').value});
-$('plan').onclick=async()=>{const msg=$('amsg');msg.style.display='none';$('steps').innerHTML='';$('planout').style.display='none';
- if(!api){planPaint(AGENT.basePlan({studies:data.studies,sla:data.sla,rules:A}));msg.textContent='This is the rule-based order. Connect an agent backend to have an AI agent check it.';msg.style.display='block';return}
- $('plan').disabled=true;$('plan').textContent='Reading the worklist…';
- try{const r=await fetch(api+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body())}),j=await r.json();
-  if(!r.ok){msg.textContent=r.status===401?'Wrong or missing access code.':(j.error||'The backend refused the request.');msg.style.display='block'}
-  else{$('steps').innerHTML=(j.trace||[]).map(s=>'<li>'+esc(s.note)+'</li>').join('');planPaint(j.plan);if(j.error){msg.textContent=j.error+' Showing the rule-based order.';msg.style.display='block'}}
- }catch(e){msg.textContent='Could not reach the backend.';msg.style.display='block'}
- $('plan').disabled=false;$('plan').textContent='Order the first 15'};
-$('load').onclick=()=>{const u=D.parseStudies($('csv').value);if(u.error){$('upmsg').textContent=u.error;return}load({sla:Object.assign({},D.DEFAULT_SLA),studies:u.studies});$('upmsg').textContent='Loaded '+u.studies.length+' studies'+(u.skipped?', skipped '+u.skipped:'')+'. Read: '+Object.keys(u.mapping).map(k=>u.labels[k]+' from “'+u.mapping[k]+'”').join(', ')+'. The clock is the latest time in the file, '+A.asOfStr+'.'};
-$('reset').onclick=()=>{load({sla:Object.assign({},D.DEFAULT_SLA),studies:D.parseStudies(D.makeSample()).studies});$('upmsg').textContent=''};
-(function init(){let u=(window.APP_CONFIG&&window.APP_CONFIG.apiBase)||'';try{const q=new URLSearchParams(location.search).get('api');if(q){u=q;localStorage.setItem('wl_api',q)}else if(!u)u=localStorage.getItem('wl_api')||''}catch(e){}if(!u){fetch(location.origin+'/api/agent').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.enabled==='boolean')setApi(location.origin)}).catch(function(){})}setApi(u);$('reset').click()})();
-(function intake(){
- var NOUN='study',KEY='wl',csv=document.getElementById('csv'),ld=document.getElementById('load'),rs=document.getElementById('reset'),um=document.getElementById('upmsg');
- if(!csv||!ld)return;
- var cols=(csv.getAttribute('placeholder')||'').replace(/,/g,', ');
- var st=document.createElement('style');
- st.textContent='#intake{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:12px auto;padding:12px 16px;border:2px solid currentColor;border-radius:10px;box-sizing:border-box}#intake.drag{outline:4px dashed currentColor;outline-offset:3px}#intake .it{min-width:220px;flex:1 1 280px}#intake .it b{display:block;font-size:15px}#intake .it span{display:block;font-size:13px;opacity:.75;margin-top:2px}#intake .ir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#intake input[type=url]{font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid currentColor;border-radius:8px;background:transparent;color:inherit;width:min(250px,100%)}#intake .btn{cursor:pointer;display:inline-block}';
- document.head.appendChild(st);
- var bar=document.createElement('div');bar.id='intake';
- bar.innerHTML='<div class="it"><b id="ititle">Sample data</b><span id="isub">This is an invented '+NOUN+' list. Upload your own CSV ('+cols+') and everything below runs on it. You can also drop a file anywhere on this page.</span></div><div class="ir"><label class="btn pri" for="ifile">Upload CSV</label><input id="ifile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><input id="ilink" type="url" placeholder="or a link to a CSV" aria-label="Link to a CSV"><button class="btn" id="igo" type="button">Load link</button><button class="btn" id="isamp" type="button" style="display:none">Use sample</button></div>';
- var h=document.querySelector('header,.top,.hd');
- if(h&&h.parentNode)h.parentNode.insertBefore(bar,h.nextSibling);else document.body.insertBefore(bar,document.body.firstChild);
- var T=function(id){return document.getElementById(id)};
- function lsget(k){try{return localStorage.getItem(KEY+'_'+k)||''}catch(e){return ''}}
- function lsset(k,v){try{if(v)localStorage.setItem(KEY+'_'+k,v);else localStorage.removeItem(KEY+'_'+k)}catch(e){}}
- function apply(text,label,src){
-  csv.value=text;ld.click();
-  var m=um?um.textContent:'',ok=/^Loaded/i.test(m);
-  if(ok){T('ititle').textContent=label;T('isub').textContent=m;T('isamp').style.display='';lsset('data',text.length<4e6?text:'');lsset('label',label);lsset('link',src||'')}
-  else{T('isub').textContent=m||'That file did not load. Check the columns.'}
-  return ok}
- function readFile(f){if(!f)return;if(f.size>6e6){T('isub').textContent='That file is over 6 MB. Upload a smaller export.';return}
-  f.text().then(function(t){apply(t,f.name,'')}).catch(function(){T('isub').textContent='Could not read that file.'})}
- function readLink(u){u=(u||'').trim();if(!/^https?:\/\//i.test(u)){T('isub').textContent='Paste a full link that starts with https://';return Promise.resolve(false)}
-  T('isub').textContent='Loading the link…';
-  return fetch(u).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(function(t){if(/^\s*<(!doctype|html)/i.test(t)){T('isub').textContent='That link opens a web page, not a CSV. In Google Sheets use File, Share, Publish to web, then choose CSV.';return false}return apply(t,u.replace(/^https?:\/\//,'').slice(0,60),u)}).catch(function(){T('isub').textContent='The browser could not read that link. Publish the sheet as CSV (Google Sheets: File, Share, Publish to web) or upload the file instead.';return false})}
- T('ifile').onchange=function(e){readFile(e.target.files[0]);e.target.value=''};
- T('igo').onclick=function(){readLink(T('ilink').value)};
- T('ilink').onkeydown=function(e){if(e.key==='Enter')readLink(T('ilink').value)};
- T('isamp').onclick=function(){if(rs)rs.click();lsset('data','');lsset('label','');lsset('link','');T('ititle').textContent='Sample data';T('isub').textContent='Back on the invented '+NOUN+' list.';T('isamp').style.display='none';T('ilink').value=''};
- ['dragenter','dragover'].forEach(function(n){document.addEventListener(n,function(e){if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>=0){e.preventDefault();bar.classList.add('drag')}})});
- ['dragleave','drop'].forEach(function(n){document.addEventListener(n,function(e){if(n==='drop'||e.target===document||!e.relatedTarget)bar.classList.remove('drag')})});
- document.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f){e.preventDefault();readFile(f)}});
- var link=lsget('link'),saved=lsget('data'),label=lsget('label');
- if(link){T('ilink').value=link;readLink(link).then(function(ok){if(!ok&&saved)apply(saved,label||'Saved file','')})}
- else if(saved)apply(saved,label||'Saved file','');
-})();
-</script></body></html>
+const D=DOMAIN,S=SAMPLE,$=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let api=((window.APP_CONFIG||{}).apiBase||'').replace(/\/$/,''),info=null,R=null,ctx=null;
+const DL={weekday:'weekdays',weekend:'weekends'};
+function local(){const p=D.prepare({roster:$('roster').value,notes:$('notes').value});if(p.error){msg(p.error);return null}ctx=p.ctx;return D.base(ctx)}
+function msg(t){const m=$('amsg');m.textContent=t||'';m.style.display=t?'block':'none'}
+function modeText(r,extra){const s=r.source;return (s==='agent'?'The agent read the notes'+(extra?' ('+extra+')':'')+'. ':s==='sample'?'Showing a stored reading of the sample notes. Connect a backend with a model key to have the agent read them live. ':'Roster only: the notes need the agent, so no coverage needs were read. ')+(r.note||'')}
+function paint(r,mode){R=r;
+ const c=r.counts;$('nums').innerHTML=[[c.radiologists,'radiologists'],[c.sites,'sites'],[c.gaps,'coverage gaps',c.gaps?'r':''],[c.gapHours,'uncovered hours a week',c.gapHours?'r':''],[c.questions,'questions']].map(x=>'<div><b class="'+(x[2]||'')+'">'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ const g=D.group(r.gaps,'no reader'),o=D.group(r.gaps,'one reader').filter(x=>x.hours>=4);
+ $('gaps').innerHTML=(g.length?'':'<li class="one" style="list-style:none">No gaps against the coverage the notes ask for.</li>')+g.map(x=>'<li><b>'+esc(x.where)+'</b><span class="m">'+DL[x.days]+' '+D.span(x.from,x.to)+' · '+x.hours+' h · note line '+x.lines.filter(Boolean).join(', ')+'</span></li>').join('')+o.map(x=>'<li class="one">Only '+esc(x.reader)+' for '+esc(x.where)+'<span class="m">'+DL[x.days]+' '+D.span(x.from,x.to)+' · single reader</span></li>').join('');
+ const combos=[];r.needs.forEach(n=>{const k=n.site+'|'+n.modality;if(!combos.includes(k))combos.push(k)});
+ $('grid').innerHTML=combos.length?'<div></div><div class="ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>'+combos.map(k=>{const[site,mod]=k.split('|');return D.DAY_TYPES.map(dt=>{const need=h=>r.needs.some(n=>n.site===site&&n.modality===mod&&(n.days==='all'||n.days===dt)&&D.hoursIn(n.from,n.to).includes(h));let cells='';for(let h=0;h<24;h++){const n=ctx?D.readers(ctx,r.limits,site,mod,dt,h).length:0;cells+='<i class="'+(need(h)?(n===0?'g':n===1?'o':'k'):'')+'" title="'+esc(site+' '+mod+' '+dt+' '+D.hh(h))+': '+n+' reader'+(n===1?'':'s')+'"></i>'}return '<div>'+esc(site)+' '+mod+' <span class="small">'+DL[dt]+'</span></div><div class="hrs">'+cells+'</div>'}).join('')}).join(''):'';
+ const sites=[...new Set(r.rules.map(x=>x.site))];$('fsite').innerHTML='<option value="">All sites</option>'+sites.map(s=>'<option>'+esc(s)+'</option>').join('');paintRules();
+ $('sheet').textContent=r.signoff;
+ $('qs').innerHTML=r.questions.map(q=>'<li>'+esc(q.question)+(q.line?' <span class="m">line '+q.line+'</span>':'')+'</li>').join('');
+ const it=[['Coverage needs',r.needs.map(n=>n.site+' '+n.modality+', '+(n.days==='all'?'every day':DL[n.days])+' '+D.span(n.from,n.to)+' (line '+n.line+')')],['Reader limits',r.limits.map(l=>l.radiologist+(l.type==='only'?' only ':' not ')+l.modalities.join(', ')+(l.sites.length?' at '+l.sites.join(', '):'')+(l.from===0&&l.to===24?'':' '+D.span(l.from,l.to))+' (line '+l.line+')')],['Priorities',r.priorities.map(p=>p.site+' '+(p.setting!=='All'?p.setting+' ':'')+(p.modality!=='*'?p.modality+' ':'')+p.priority+(p.detail?' ('+p.detail+')':'')+' (line '+p.line+')')],['Rejected',r.rejected]];
+ $('read').innerHTML=(r.summary?'<p style="margin:0 0 10px">'+esc(r.summary)+'</p>':'')+it.filter(x=>x[1].length).map(x=>'<p class="lbl" style="margin-top:8px">'+x[0]+' ('+x[1].length+')</p><ul class="ql" style="margin:0">'+x[1].map(y=>'<li>'+esc(y)+'</li>').join('')+'</ul>').join('')||'<p class="small">Nothing yet.</p>';
+ $('mode').textContent=mode||modeText(r)}
+function paintRules(){const f=$('fsite').value,rs=R.rules.filter(x=>!f||x.site===f);$('rules').innerHTML='<thead><tr><th>Site</th><th>Mod</th><th>Days</th><th>Hours</th><th>Readers</th><th>Priority</th></tr></thead><tbody>'+rs.map(x=>'<tr><td>'+esc(x.site)+'</td><td>'+x.modality+'</td><td>'+DL[x.days]+'</td><td class="w">'+D.span(x.from,x.to)+'</td><td class="r">'+esc(x.readers.join(', '))+'</td><td class="r">'+esc(x.priority)+'</td></tr>').join('')+'</tbody>'}
+const save=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+const copy=(t,b)=>{navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1200)})};
+$('fsite').onchange=paintRules;$('dlcsv').onclick=()=>save('routing-rules.csv',R.csv,'text/csv');$('dlsheet').onclick=()=>save('routing-signoff.txt',R.signoff,'text/plain');$('cpsheet').onclick=e=>copy(R.signoff,e.target);
+$('cpq').onclick=e=>copy(R.questions.map((q,i)=>(i+1)+'. '+q.question).join('\n'),e.target);
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('roster').value=rd.result;$('notes').value='';msg('');const r=local();if(r)paint(r)};rd.readAsText(f)};
+$('reset').onclick=()=>{$('roster').value=S.ROSTER;$('notes').value=S.NOTES;msg('');$('steps').innerHTML='';const r=local();if(r)paint(r)};
+async function ping(){if(!api&&location.protocol==='file:')return;try{const r=await fetch(api+'/api/agent');info=r.ok?await r.json():null}catch(e){info=null}
+ $('code').style.display=info&&info.enabled&&info.needsCode?'block':'none';$('run').textContent=info&&info.enabled?'Draft with the agent':'Draft the rules';if(info&&info.enabled)$('mode').textContent='Agent ready: '+info.provider+' / '+info.model+'.'}
+$('conbtn').onclick=()=>{api=$('apiurl').value.trim().replace(/\/$/,'');ping()};
+$('run').onclick=async()=>{msg('');const r0=local();if(!r0)return;if(!(info&&info.enabled)){paint(r0);return}
+ const b=$('run');b.disabled=true;$('steps').innerHTML='<li>The agent is reading the roster and notes</li>';
+ try{const res=await fetch(api+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({roster:$('roster').value,notes:$('notes').value,code:$('code').value})});const j=await res.json();
+  if(!res.ok){msg(j.error||('The server answered '+res.status));$('steps').innerHTML='';return}
+  if(j.error)msg('The agent failed ('+j.error+'), so this is the result without it.');
+  $('steps').innerHTML=(j.trace||[]).map(t=>'<li>'+esc(t.note)+'</li>').join('');paint(j.result,modeText(j.result,j.model))}
+ catch(e){msg('Could not reach the backend: '+e.message);$('steps').innerHTML=''}finally{b.disabled=false}};
+$('roster').value=S.ROSTER;$('notes').value=S.NOTES;paint(local());ping();
+</script></div></body></html>

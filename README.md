@@ -1,21 +1,34 @@
-# Radiology worklist watch
+# Routing rules intake
 
-Built for a reading room lead. It takes a worklist export and shows which open studies are past their target, who is carrying the reads, and where STAT has stopped meaning much.
+For the deployment lead setting up worklist routing at a new radiology practice. The practice sends a roster and its coverage notes. The agent reads the notes; code turns them into:
 
-## What it does
-- Reads a CSV export. Needs an accession or study ID and an ordered or received time. Uses modality, priority, exam, read time (blank while unread), radiologist and location when present. Headers can be in your own words.
-- The clock is the latest time in the file. Targets (STAT 60 min, urgent 4 h, routine 24 h) are editable assumptions, not a clinical standard.
-- Shows turnaround by priority (median, 90th percentile, share within target), each radiologist's share of reads against an even split, the share of each location's studies marked STAT, and night against day.
-- An AI agent reads the open studies with tools and orders the first 15. The server checks every id, keeps late studies ahead of on-time ones and STAT ahead of urgent ahead of routine, and assigns radiologists only from names in the file.
+- **Draft routing rules:** who can read each modality at each site, by hour and day type (CSV download).
+- **A sign-off sheet:** the same rules in plain English for the practice to confirm.
+- **A coverage gap report:** hours where the notes ask for a reader and nobody is credentialed and on shift, plus single-reader stretches.
+- **Questions for the practice:** ambiguous notes, every gap, and any note line that did not become a rule.
 
-## Run it
+## How the agent works
+It has four tools: `get_roster`, `get_notes`, `check_draft` and `submit_draft`. It turns each note line into needs, reader limits and priorities, runs `check_draft` (code computes the gaps and rejects anything not on the roster), fixes its draft, then submits. The server rebuilds everything from the submission, so an invented site, person or note line never reaches the output.
+
+## Try it
+`demo/roster.csv` and `demo/coverage-notes.txt` are a made-up practice: 3 sites, 12 radiologists, no patient data. The page loads them by default.
+
 ```
 npm test
-npm start
+npm start          # http://localhost:3000
 ```
-The page works with no backend (rule-based). For the agent set `GROQ_API_KEY` (or the `LLM_*` variables) on the host as a secret. Optional: `ACCESS_CODE`, `ALLOWED_ORIGIN`, `RUNS_PER_HOUR`.
 
-## Honest limits
-- It does no clinical judgement and gives no clinical advice. It orders by waiting time against a target you set.
-- Times are read as written, with no time zone conversion.
-- It does not connect to a PACS or RIS. It reads an export.
+With no model key the page still works: the sample shows a stored reading of its notes, and any other roster gets roster-only rules.
+
+## Deploy on Cloudflare
+```
+npm run build
+npx wrangler secret put GEMINI_API_KEY     # or GROQ_API_KEY; both have free tiers
+npx wrangler secret put ACCESS_CODE        # optional, gates agent runs
+npx wrangler deploy
+```
+Optional: `LLM_PROVIDER` and `LLM_MODEL` to pick a model, `ALLOWED_ORIGIN`, `RUNS_PER_HOUR`.
+
+## Limits
+- Hours are whole hours and the day types are weekday and weekend.
+- It drafts rules for review. It does not configure a worklist or give clinical advice.
